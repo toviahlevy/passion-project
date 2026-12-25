@@ -1,0 +1,17 @@
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #eee;
+  font-family: monospace;
+  flex-direction: column;
+  
+}
+canvas {
+  border: 3px solid #555;
+
+}
+canvas.jungle { background-color: #006400; }
+canvas.desert { background-color: #E1A95F; }
