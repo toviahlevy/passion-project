@@ -1,4 +1,11 @@
-import { hero, zombie, chest } from "./constructs.js";
+import {
+  hero,
+  zombie,
+  chest,
+  drawHero,
+  drawZombie,
+  drawChest
+} from "./constructs.js";
 
 import {
   TILE,
@@ -77,7 +84,7 @@ function update(dt) {
   [mx, my] = zombieHit(mx, my);
   [dx, dy] = zombieDamage(dx, dy);
 
-  // Hero movement and wall collision
+  // Hero movement
   if (!hitsWall(hero.x + dx, hero.y, hero.size)) {
     hero.x += dx;
   }
@@ -86,7 +93,7 @@ function update(dt) {
     hero.y += dy;
   }
 
-  // Zombie movement and wall collision
+  // Zombie movement
   if (!hitsWall(zombie.x + mx, zombie.y, zombie.size)) {
     zombie.x += mx;
   }
@@ -96,28 +103,24 @@ function update(dt) {
   }
 
   // Room transitions
+  let changedRoom = false;
+
   if (hero.x < 0) {
     hero.x = canvas.width - hero.size - 2;
-    pickNewRoom();
+    changedRoom = true;
   } else if (hero.x + hero.size > canvas.width) {
     hero.x = 2;
-    pickNewRoom();
+    changedRoom = true;
   } else if (hero.y < 0) {
     hero.y = canvas.height - hero.size - 2;
-    pickNewRoom();
+    changedRoom = true;
   } else if (hero.y + hero.size > canvas.height) {
     hero.y = 2;
-    pickNewRoom();
+    changedRoom = true;
   }
 
-  // Refresh zombie stats after entering a new room
-  // so its health matches its new maximum health.
-  if (
-    hero.x < 5 ||
-    hero.x + hero.size > canvas.width - 5 ||
-    hero.y < 5 ||
-    hero.y + hero.size > canvas.height - 5
-  ) {
+  if (changedRoom) {
+    pickNewRoom();
     enemyScale();
     zombie.health = zombie.maxHealth;
   }
@@ -142,7 +145,6 @@ function draw() {
     }
   }
 
-  // Draw characters and objects
   drawHero(ctx, hero.x, hero.y, hero.size);
 
   if (gameState.a === 2) {
@@ -168,6 +170,7 @@ function loop(timestamp) {
     ctx.fillStyle = "#ef4444";
     ctx.font = "bold 48px sans-serif";
     ctx.textAlign = "center";
+
     ctx.fillText(
       "GAME OVER",
       canvas.width / 2,
