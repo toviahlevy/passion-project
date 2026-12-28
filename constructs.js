@@ -229,70 +229,83 @@ export function drawZombie(ctx, x, y, size) {
 }
 
 // Draw chest
+
 export function drawChest(ctx, x, y, size) {
-  if (chest.open) {
-    // Open chest base
-    ctx.fillStyle = "#895129";
-    ctx.fillRect(x, y + 10, size, size - 10);
+  // Shadow
+  ctx.fillStyle = "rgba(0, 0, 0, 0.25)";
+  ctx.fillRect(x + 3, y + size - 1, size - 1, 5);
 
-    ctx.strokeStyle = "#facc15";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(x, y + 10, size, size - 10);
+  // Main wooden body
+  ctx.fillStyle = "#783f18";
+  ctx.fillRect(x, y + 10, size, size - 10);
 
-    // Dark inside
-    ctx.fillStyle = "#422006";
-    ctx.fillRect(x + 4, y + 14, size - 8, size - 14);
+  // Wood highlight
+  ctx.fillStyle = "#a1622a";
+  ctx.fillRect(x + 3, y + 13, size - 6, size - 16);
 
-    // Reward
-    if (chest.rewardType === "gold") {
-      ctx.fillStyle = "#facc15";
-      ctx.beginPath();
-      ctx.arc(x + size / 2, y + 15, 6, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (chest.rewardType === "sword") {
-      ctx.strokeStyle = "#e2e8f0";
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(x + 9, y + 24);
-      ctx.lineTo(x + 22, y + 11);
-      ctx.stroke();
-    }
-
-    return;
-  }
-
-  // Closed chest base
-  ctx.fillStyle = "#895129";
-  ctx.fillRect(x, y + 9, size, size - 9);
+  // Wooden planks
+  ctx.fillStyle = "#713b19";
+  ctx.fillRect(x + 3, y + 19, size - 6, 2);
+  ctx.fillRect(x + 3, y + 26, size - 6, 2);
 
   // Lid
-  ctx.fillStyle = "#a16207";
-  ctx.fillRect(x, y + 3, size, 10);
+  ctx.fillStyle = "#92400e";
+  ctx.fillRect(x - 1, y + 5, size + 2, 9);
+  ctx.fillRect(x + 2, y + 2, size - 4, 4);
 
-  // Gold border
-  ctx.strokeStyle = "#facc15";
-  ctx.lineWidth = 3;
-  ctx.strokeRect(x, y + 3, size, size - 3);
+  // Lid highlight
+  ctx.fillStyle = "#b77932";
+  ctx.fillRect(x + 4, y + 4, size - 8, 3);
 
-  // Straps
+  // Gold lid band
+  ctx.fillStyle = "#eab308";
+  ctx.fillRect(x + 2, y + 10, 3, size - 10);
+  ctx.fillRect(x + size - 5, y + 10, 3, size - 10);
+
+  // Gold trim
   ctx.fillStyle = "#facc15";
-  ctx.fillRect(x + 5, y + 4, 3, size - 5);
-  ctx.fillRect(x + size - 8, y + 4, 3, size - 5);
+  ctx.fillRect(x, y + 9, size, 3);
+  ctx.fillRect(x, y + size - 3, size, 3);
 
-  // Middle seam
-  ctx.strokeStyle = "#422006";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(x, y + 13);
-  ctx.lineTo(x + size, y + 13);
-  ctx.stroke();
+  // Lock backing
+  ctx.fillStyle = "#854d0e";
+  ctx.fillRect(x + size / 2 - 5, y + 11, 10, 12);
 
   // Lock
   ctx.fillStyle = "#facc15";
   ctx.fillRect(x + size / 2 - 4, y + 12, 8, 9);
 
-  ctx.fillStyle = "#422006";
-  ctx.beginPath();
-  ctx.arc(x + size / 2, y + 16, 2, 0, Math.PI * 2);
-  ctx.fill();
+  // Lock shine
+  ctx.fillStyle = "#fef08a";
+  ctx.fillRect(x + size / 2 - 3, y + 13, 2, 3);
+
+  // Keyhole
+  ctx.fillStyle = "#713f12";
+  ctx.fillRect(x + size / 2 - 1, y + 16, 2, 3);
+
+  // Gold corner details
+  ctx.fillStyle = "#facc15";
+  ctx.fillRect(x, y + 10, 3, 4);
+  ctx.fillRect(x + size - 3, y + 10, 3, 4);
+
+  if (chest.open) {
+    // Dark opening inside the chest
+    ctx.fillStyle = "#422006";
+    ctx.fillRect(x + 5, y + 15, size - 10, size - 18);
+
+    // Reward
+    if (chest.rewardType === "gold") {
+      ctx.fillStyle = "#facc15";
+      ctx.beginPath();
+      ctx.arc(x + size / 2, y + 20, 5, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (chest.rewardType === "sword") {
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(x + 10, y + 25);
+      ctx.lineTo(x + 21, y + 14);
+      ctx.stroke();
+    }
+  }
 }
