@@ -43,6 +43,10 @@ function update(dt) {
 
   hero.acool -= frameScale;
   hero.iframe -= frameScale;
+  hero.a1cool -= frameScale;
+  hero.a2cool -= frameScale;
+  hero.a3cool -= frameScale;
+  
 
   enemyScale();
 
