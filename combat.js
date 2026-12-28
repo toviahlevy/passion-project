@@ -1,9 +1,9 @@
-import { hero, zombie } from "./constructs.js";
 import { keys } from "./system.js";
 import { gameState } from "./map.js";
+import { hero, zombie, SWING_DURATION } from "./constructs.js";
 
 // Hero swings sword
-export function heroSwing(frameScale) {
+export function heroSwing(dt) {
   const isSwinging =
     hero.aframeU > 0 ||
     hero.aframeR > 0 ||
@@ -11,25 +11,19 @@ export function heroSwing(frameScale) {
     hero.aframeL > 0;
 
   if (hero.acool <= 0 && keys[" "] && !isSwinging) {
-    if (keys["w"]) {
-      hero.aframeU = 12;
-    } else if (keys["d"]) {
-      hero.aframeR = 12;
-    } else if (keys["s"]) {
-      hero.aframeD = 12;
-    } else if (keys["a"]) {
-      hero.aframeL = 12;
-    } else {
-      hero.aframeU = 12;
-    }
+    if (keys["w"]) hero.aframeU = SWING_DURATION;
+    else if (keys["d"]) hero.aframeR = SWING_DURATION;
+    else if (keys["s"]) hero.aframeD = SWING_DURATION;
+    else if (keys["a"]) hero.aframeL = SWING_DURATION;
+    else hero.aframeU = SWING_DURATION;
 
     hero.acool = 40;
   }
 
-  if (hero.aframeU > 0) hero.aframeU -= frameScale;
-  if (hero.aframeR > 0) hero.aframeR -= frameScale;
-  if (hero.aframeD > 0) hero.aframeD -= frameScale;
-  if (hero.aframeL > 0) hero.aframeL -= frameScale;
+  if (hero.aframeU > 0) hero.aframeU = Math.max(0, hero.aframeU - dt);
+  if (hero.aframeR > 0) hero.aframeR = Math.max(0, hero.aframeR - dt);
+  if (hero.aframeD > 0) hero.aframeD = Math.max(0, hero.aframeD - dt);
+  if (hero.aframeL > 0) hero.aframeL = Math.max(0, hero.aframeL - dt);
 }
 
 // Hero hits zombie

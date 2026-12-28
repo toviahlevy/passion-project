@@ -19,6 +19,9 @@ export const hero = {
   time: 0
 };
 
+export const SWING_DURATION = 0.2;
+
+
 // Zombie
 export const zombie = {
   x: 100,
@@ -44,125 +47,149 @@ export const chest = {
 };
 
 // Draw hero
+
 export function drawHero(ctx, x, y, size) {
-  const swinging =
-    hero.aframeU > 0 ||
-    hero.aframeR > 0 ||
-    hero.aframeD > 0 ||
-    hero.aframeL > 0;
+  // Body / outfit
+  ctx.fillStyle = "#15803d";
+  ctx.beginPath();
+  ctx.moveTo(x + size * 0.2, y + size * 0.1);
+  ctx.lineTo(x - 4, y + size * 0.25);
+  ctx.lineTo(x + size * 0.35, y + size * 0.3);
+  ctx.closePath();
+  ctx.fill();
 
-  // Shield
-  ctx.fillStyle = "#64748b";
-  ctx.fillRect(x - 5, y + 8, 9, 14);
-
-  ctx.strokeStyle = "#cbd5e1";
-  ctx.lineWidth = 2;
-  ctx.strokeRect(x - 5, y + 8, 9, 14);
-
-  // Body / tunic
-  ctx.fillStyle = "#166534";
-  ctx.fillRect(x + 5, y + 10, size - 10, size - 10);
-
-  ctx.fillStyle = "#4ade80";
-  ctx.fillRect(x + 7, y + 11, size - 14, size - 12);
+  ctx.fillStyle = "#16a34a";
+  ctx.fillRect(x + 2, y + size * 0.5, size - 4, size * 0.5);
 
   // Belt
   ctx.fillStyle = "#78350f";
-  ctx.fillRect(x + 5, y + 19, size - 10, 4);
-
-  // Belt buckle
+  ctx.fillRect(x + 2, y + size * 0.72, size - 4, 3);
   ctx.fillStyle = "#facc15";
-  ctx.fillRect(x + 12, y + 19, 5, 4);
+  ctx.fillRect(x + size / 2 - 2, y + size * 0.71, 4, 5);
 
-  // Head
-  ctx.fillStyle = "#f5c28b";
-  ctx.fillRect(x + 6, y, size - 12, 13);
+  // Face
+  ctx.fillStyle = "#fed7aa";
+  ctx.fillRect(x + 2, y + size * 0.18, size - 4, size * 0.36);
 
-  // Hair
-  ctx.fillStyle = "#713f12";
-  ctx.fillRect(x + 5, y - 2, size - 10, 5);
+  // Headband and hair
+  ctx.fillStyle = "#facc15";
+  ctx.fillRect(x + 1, y + size * 0.15, size - 2, size * 0.14);
+  ctx.fillStyle = "#16a34a";
+  ctx.fillRect(x + 2, y, size - 4, size * 0.18);
 
   // Eyes
-  ctx.fillStyle = "#1f2937";
-  ctx.fillRect(x + 9, y + 5, 2, 2);
-  ctx.fillRect(x + 17, y + 5, 2, 2);
+  ctx.fillStyle = "#1d4ed8";
+  ctx.fillRect(x + size * 0.25, y + size * 0.34, 3, 3);
+  ctx.fillRect(x + size * 0.62, y + size * 0.34, 3, 3);
 
-  // Sword
-  if (swinging) {
-    let sx = x + size / 2;
-    let sy = y + size / 2;
-    let ex = sx;
-    let ey = sy;
+  // Shield
+  ctx.fillStyle = "#92400e";
+  ctx.fillRect(x - 3, y + size * 0.5, 5, size * 0.42);
+  ctx.strokeStyle = "#facc15";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(x - 3, y + size * 0.5, 5, size * 0.42);
 
-    if (hero.aframeU > 0) {
-      ex = sx;
-      ey = y - 27;
-    } else if (hero.aframeR > 0) {
-      ex = x + size + 27;
-      ey = sy;
-    } else if (hero.aframeD > 0) {
-      ex = sx;
-      ey = y + size + 27;
-    } else if (hero.aframeL > 0) {
-      ex = x - 27;
-      ey = sy;
-    }
+  // Find active swing direction
+  let activeFrame = 0;
+  let startAngle = 0;
 
-    // Swing arc
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-    ctx.lineWidth = 6;
-    ctx.beginPath();
-    ctx.moveTo(sx, sy);
-    ctx.lineTo(ex, ey);
-    ctx.stroke();
-
-    // Blade
-    ctx.strokeStyle = "#e2e8f0";
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.moveTo(sx, sy);
-    ctx.lineTo(ex, ey);
-    ctx.stroke();
-
-    // Blade edge
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(sx, sy);
-    ctx.lineTo(ex, ey);
-    ctx.stroke();
-
-    // Hilt
-    ctx.strokeStyle = "#92400e";
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-
-    if (hero.aframeU > 0 || hero.aframeD > 0) {
-      ctx.moveTo(sx - 7, sy);
-      ctx.lineTo(sx + 7, sy);
-    } else {
-      ctx.moveTo(sx, sy - 7);
-      ctx.lineTo(sx, sy + 7);
-    }
-
-    ctx.stroke();
-  } else {
-    // Sword resting at the hero's side
-    ctx.strokeStyle = "#cbd5e1";
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(x + size - 4, y + 14);
-    ctx.lineTo(x + size + 7, y + 23);
-    ctx.stroke();
-
-    ctx.strokeStyle = "#92400e";
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(x + size - 7, y + 11);
-    ctx.lineTo(x + size, y + 17);
-    ctx.stroke();
+  if (hero.aframeU > 0) {
+    activeFrame = hero.aframeU;
+    startAngle = -0.2;
+  } else if (hero.aframeR > 0) {
+    activeFrame = hero.aframeR;
+    startAngle = 1.37;
+  } else if (hero.aframeD > 0) {
+    activeFrame = hero.aframeD;
+    startAngle = 2.94;
+  } else if (hero.aframeL > 0) {
+    activeFrame = hero.aframeL;
+    startAngle = -1.77;
   }
+
+  const pivotX = x + size / 2;
+  const pivotY = y + size / 2;
+
+  if (activeFrame > 0) {
+    // Smooth animation progress
+    const rawProgress = 1 - activeFrame / SWING_DURATION;
+    const progress = rawProgress * rawProgress * (3 - 2 * rawProgress);
+
+    const angle = startAngle - progress * 2.7;
+    const reach = 50;
+
+    ctx.save();
+
+    // Tapered slash trail
+    ctx.translate(pivotX, pivotY);
+    ctx.rotate(angle);
+
+    const trailGradient = ctx.createLinearGradient(
+      0, -reach * 0.85, 0, reach * 0.85
+    );
+
+    trailGradient.addColorStop(0, "rgba(255,255,255,0)");
+    trailGradient.addColorStop(0.5, "rgba(255,255,255,0.65)");
+    trailGradient.addColorStop(1, "rgba(255,255,255,0)");
+
+    ctx.strokeStyle = trailGradient;
+    ctx.lineWidth = 8 * (1 - progress * 0.35);
+    ctx.lineCap = "round";
+
+    ctx.beginPath();
+    ctx.arc(0, 0, reach * 0.85, -0.65, 0.65);
+    ctx.stroke();
+
+    ctx.restore();
+
+    // Sword
+    ctx.save();
+    ctx.translate(pivotX, pivotY);
+    ctx.rotate(angle);
+
+    // Blade shadow
+    ctx.fillStyle = "#64748b";
+    ctx.fillRect(2, -2, reach, 5);
+
+    // Main blade
+    ctx.fillStyle = "#e2e8f0";
+    ctx.fillRect(2, -2, reach, 3);
+
+    // Blade highlight
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(5, -2, reach - 10, 1);
+
+    // Gold guard
+    ctx.fillStyle = "#facc15";
+    ctx.fillRect(5, -6, 4, 12);
+
+    // Handle
+    ctx.fillStyle = "#92400e";
+    ctx.fillRect(-5, -2, 10, 4);
+
+    // Sparkle near end of swing
+    if (rawProgress > 0.65) {
+      ctx.fillStyle = "#fef08a";
+      ctx.globalAlpha = 1 - (rawProgress - 0.65) / 0.35;
+      ctx.fillRect(reach - 2, -4, 5, 5);
+      ctx.fillRect(reach, -7, 2, 2);
+      ctx.globalAlpha = 1;
+    }
+
+    ctx.restore();
+
+  } else {
+    // Normal sword position
+    ctx.fillStyle = "#e2e8f0";
+    ctx.fillRect(x + size, y + size * 0.22, 3, size * 0.45);
+
+    ctx.fillStyle = "#facc15";
+    ctx.fillRect(x + size - 2, y + size * 0.65, 7, 3);
+  }
+
+  ctx.lineWidth = 1;
 }
+
 
 // Draw zombie
 export function drawZombie(ctx, x, y, size) {

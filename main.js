@@ -48,7 +48,7 @@ function update(dt) {
 
   enemyScale();
 
-  heroSwing(frameScale);
+  heroSwing(dt);
   openChest();
   levelUp();
 
