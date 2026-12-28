@@ -28,7 +28,8 @@ import {
 import {
   heroSwing,
   zombieHit,
-  zombieDamage
+  zombieDamage,
+  a1
 } from "./combat.js";
 
 const canvas = document.getElementById("game");
@@ -51,6 +52,7 @@ function update(dt) {
   enemyScale();
 
   heroSwing(dt);
+  a1(dt);
   openChest();
 
   let dx = 0;
