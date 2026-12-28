@@ -230,82 +230,120 @@ export function drawZombie(ctx, x, y, size) {
 
 // Draw chest
 
+
 export function drawChest(ctx, x, y, size) {
   // Shadow
   ctx.fillStyle = "rgba(0, 0, 0, 0.25)";
   ctx.fillRect(x + 3, y + size - 1, size - 1, 5);
 
-  // Main wooden body
+  // Chest body — same in both states
   ctx.fillStyle = "#783f18";
-  ctx.fillRect(x, y + 10, size, size - 10);
+  ctx.fillRect(x, y + 12, size, size - 12);
 
-  // Wood highlight
+  // Front wood
   ctx.fillStyle = "#a1622a";
-  ctx.fillRect(x + 3, y + 13, size - 6, size - 16);
+  ctx.fillRect(x + 3, y + 15, size - 6, size - 18);
 
-  // Wooden planks
+  // Plank details
   ctx.fillStyle = "#713b19";
-  ctx.fillRect(x + 3, y + 19, size - 6, 2);
-  ctx.fillRect(x + 3, y + 26, size - 6, 2);
+  ctx.fillRect(x + 3, y + 21, size - 6, 2);
+  ctx.fillRect(x + 3, y + 27, size - 6, 2);
 
-  // Lid
-  ctx.fillStyle = "#92400e";
-  ctx.fillRect(x - 1, y + 5, size + 2, 9);
-  ctx.fillRect(x + 2, y + 2, size - 4, 4);
-
-  // Lid highlight
-  ctx.fillStyle = "#b77932";
-  ctx.fillRect(x + 4, y + 4, size - 8, 3);
-
-  // Gold lid band
+  // Gold corner bands
   ctx.fillStyle = "#eab308";
-  ctx.fillRect(x + 2, y + 10, 3, size - 10);
-  ctx.fillRect(x + size - 5, y + 10, 3, size - 10);
+  ctx.fillRect(x + 2, y + 12, 3, size - 12);
+  ctx.fillRect(x + size - 5, y + 12, 3, size - 12);
 
-  // Gold trim
+  // Gold bottom trim
   ctx.fillStyle = "#facc15";
-  ctx.fillRect(x, y + 9, size, 3);
   ctx.fillRect(x, y + size - 3, size, 3);
 
-  // Lock backing
-  ctx.fillStyle = "#854d0e";
-  ctx.fillRect(x + size / 2 - 5, y + 11, 10, 12);
-
-  // Lock
-  ctx.fillStyle = "#facc15";
-  ctx.fillRect(x + size / 2 - 4, y + 12, 8, 9);
-
-  // Lock shine
-  ctx.fillStyle = "#fef08a";
-  ctx.fillRect(x + size / 2 - 3, y + 13, 2, 3);
-
-  // Keyhole
-  ctx.fillStyle = "#713f12";
-  ctx.fillRect(x + size / 2 - 1, y + 16, 2, 3);
-
-  // Gold corner details
-  ctx.fillStyle = "#facc15";
-  ctx.fillRect(x, y + 10, 3, 4);
-  ctx.fillRect(x + size - 3, y + 10, 3, 4);
-
   if (chest.open) {
-    // Dark opening inside the chest
+    // Dark opening behind the lid
     ctx.fillStyle = "#422006";
-    ctx.fillRect(x + 5, y + 15, size - 10, size - 18);
+    ctx.fillRect(x + 5, y + 10, size - 10, 9);
 
-    // Reward
+    // Gold rim inside the chest
+    ctx.fillStyle = "#eab308";
+    ctx.fillRect(x + 4, y + 16, size - 8, 2);
+
+    // Reward pile
     if (chest.rewardType === "gold") {
-      ctx.fillStyle = "#facc15";
+      // Several visible gold coins
+      ctx.fillStyle = "#ca8a04";
       ctx.beginPath();
-      ctx.arc(x + size / 2, y + 20, 5, 0, Math.PI * 2);
+      ctx.arc(x + 9, y + 13, 5, 0, Math.PI * 2);
+      ctx.arc(x + 17, y + 11, 5, 0, Math.PI * 2);
+      ctx.arc(x + 23, y + 14, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#fde047";
+      ctx.beginPath();
+      ctx.arc(x + 9, y + 12, 3, 0, Math.PI * 2);
+      ctx.arc(x + 17, y + 10, 3, 0, Math.PI * 2);
+      ctx.arc(x + 23, y + 13, 3, 0, Math.PI * 2);
       ctx.fill();
     } else if (chest.rewardType === "sword") {
-      ctx.strokeStyle = "#e2e8f0";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(x + 10, y + 25);
-      ctx.lineTo(x + 21, y + 14);
-      ctx.stroke();
+      // Sword sticking out of the chest
+      ctx.save();
+      ctx.translate(x + size / 2, y + 16);
+      ctx.rotate(-0.45);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillRect(-2, -13, 4, 15);
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillRect(-1, -13, 2, 12);
+
+      ctx.fillStyle = "#facc15";
+      ctx.fillRect(-6, 1, 12, 3);
+
+      ctx.fillStyle = "#92400e";
+      ctx.fillRect(-1, 4, 3, 7);
+
+      ctx.restore();
     }
+
+    // Slightly raised lid — still front-facing
+    ctx.fillStyle = "#783f18";
+    ctx.fillRect(x + 1, y + 2, size - 2, 9);
+
+    // Lid wood highlight
+    ctx.fillStyle = "#b77932";
+    ctx.fillRect(x + 4, y + 4, size - 8, 4);
+
+    // Lid gold trim
+    ctx.fillStyle = "#facc15";
+    ctx.fillRect(x, y + 9, size, 2);
+
+    // Small hinge details
+    ctx.fillStyle = "#ca8a04";
+    ctx.fillRect(x + 5, y + 10, 3, 3);
+    ctx.fillRect(x + size - 8, y + 10, 3, 3);
+
+  } else {
+    // Closed lid
+    ctx.fillStyle = "#92400e";
+    ctx.fillRect(x - 1, y + 5, size + 2, 9);
+
+    // Lid highlight
+    ctx.fillStyle = "#b77932";
+    ctx.fillRect(x + 3, y + 6, size - 6, 4);
+
+    // Gold lid trim
+    ctx.fillStyle = "#facc15";
+    ctx.fillRect(x, y + 12, size, 2);
+
+    // Lock backing
+    ctx.fillStyle = "#854d0e";
+    ctx.fillRect(x + size / 2 - 5, y + 12, 10, 10);
+
+    // Gold lock
+    ctx.fillStyle = "#facc15";
+    ctx.fillRect(x + size / 2 - 4, y + 13, 8, 8);
+
+    // Keyhole
+    ctx.fillStyle = "#713f12";
+    ctx.fillRect(x + size / 2 - 1, y + 16, 2, 3);
   }
 }
