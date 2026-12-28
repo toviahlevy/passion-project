@@ -46,13 +46,12 @@ function update(dt) {
   hero.a1cool -= frameScale;
   hero.a2cool -= frameScale;
   hero.a3cool -= frameScale;
-  
+
 
   enemyScale();
 
   heroSwing(dt);
   openChest();
-  levelUp();
 
   let dx = 0;
   let dy = 0;
