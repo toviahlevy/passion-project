@@ -136,9 +136,16 @@ export function drawHero(ctx, x, y, size) {
     ctx.lineWidth = 8 * (1 - progress * 0.35);
     ctx.lineCap = "round";
 
-    ctx.beginPath();
-    ctx.arc(0, 0, reach * 0.85, -0.65, 0.65);
-    ctx.stroke();
+    // Stationary crescent slash trail
+ctx.beginPath();
+ctx.arc(
+  pivotX,
+  pivotY,
+  reach * 0.85,
+  startAngle - 2.7,
+  startAngle
+);
+ctx.stroke();
 
     ctx.restore();
 
