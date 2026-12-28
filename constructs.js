@@ -110,6 +110,7 @@ export function drawHero(ctx, x, y, size) {
   const pivotX = x + size / 2;
   const pivotY = y + size / 2;
 
+  
   if (activeFrame > 0) {
     // Smooth animation progress
     const rawProgress = 1 - activeFrame / SWING_DURATION;
@@ -118,11 +119,9 @@ export function drawHero(ctx, x, y, size) {
     const angle = startAngle - progress * 2.7;
     const reach = 50;
 
+    // Draw stationary crescent
     ctx.save();
-
-    // Tapered slash trail
     ctx.translate(pivotX, pivotY);
-    ctx.rotate(angle);
 
     const trailGradient = ctx.createLinearGradient(
       0, -reach * 0.85, 0, reach * 0.85
@@ -136,20 +135,19 @@ export function drawHero(ctx, x, y, size) {
     ctx.lineWidth = 8 * (1 - progress * 0.35);
     ctx.lineCap = "round";
 
-    // Stationary crescent slash trail
-ctx.beginPath();
-ctx.arc(
-  pivotX,
-  pivotY,
-  reach * 0.85,
-  startAngle - 2.7,
-  startAngle
-);
-ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(
+      0,
+      0,
+      reach * 0.85,
+      startAngle - 2.7,
+      startAngle
+    );
+    ctx.stroke();
 
     ctx.restore();
 
-    // Sword
+    // Draw rotating sword
     ctx.save();
     ctx.translate(pivotX, pivotY);
     ctx.rotate(angle);
@@ -184,8 +182,8 @@ ctx.stroke();
     }
 
     ctx.restore();
-
-  } else {
+  }
+ else {
     // Normal sword position
     ctx.fillStyle = "#e2e8f0";
     ctx.fillRect(x + size, y + size * 0.22, 3, size * 0.45);
