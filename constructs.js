@@ -54,6 +54,7 @@ export const chest = {
 
 // Draw hero
 
+
 export function drawHero(ctx, x, y, size) {
   // Body / outfit
   ctx.fillStyle = "#15803d";
@@ -98,8 +99,26 @@ export function drawHero(ctx, x, y, size) {
   // Find active swing direction
   let activeFrame = 0;
   let startAngle = 0;
+  let special = false;
 
-  if (hero.aframeU > 0) {
+  // Special attack takes priority
+  if (hero.a1frameU > 0) {
+    activeFrame = hero.a1frameU;
+    startAngle = -0.2;
+    special = true;
+  } else if (hero.a1frameR > 0) {
+    activeFrame = hero.a1frameR;
+    startAngle = 1.37;
+    special = true;
+  } else if (hero.a1frameD > 0) {
+    activeFrame = hero.a1frameD;
+    startAngle = 2.94;
+    special = true;
+  } else if (hero.a1frameL > 0) {
+    activeFrame = hero.a1frameL;
+    startAngle = -1.77;
+    special = true;
+  } else if (hero.aframeU > 0) {
     activeFrame = hero.aframeU;
     startAngle = -0.2;
   } else if (hero.aframeR > 0) {
@@ -116,30 +135,47 @@ export function drawHero(ctx, x, y, size) {
   const pivotX = x + size / 2;
   const pivotY = y + size / 2;
 
-  
   if (activeFrame > 0) {
     // Smooth animation progress
     const rawProgress = 1 - activeFrame / SWING_DURATION;
     const progress = rawProgress * rawProgress * (3 - 2 * rawProgress);
 
     const angle = startAngle - progress * 2.7;
-    const reach = 50;
+    const reach = special ? 58 : 50;
 
-    // Draw stationary crescent
+    // Draw stationary slash trail
     ctx.save();
     ctx.translate(pivotX, pivotY);
 
+    // Gradient fades at both ends, with a bright center
     const trailGradient = ctx.createLinearGradient(
-      0, -reach * 0.85, 0, reach * 0.85
+      0, -reach * 0.85,
+      0, reach * 0.85
     );
 
-    trailGradient.addColorStop(0, "rgba(255,255,255,0)");
-    trailGradient.addColorStop(0.5, "rgba(255,255,255,0.65)");
-    trailGradient.addColorStop(1, "rgba(255,255,255,0)");
+    if (special) {
+      trailGradient.addColorStop(0, "rgba(127, 29, 29, 0)");
+      trailGradient.addColorStop(0.2, "rgba(220, 38, 38, 0.8)");
+      trailGradient.addColorStop(0.5, "rgba(255, 80, 100, 1)");
+      trailGradient.addColorStop(0.8, "rgba(220, 38, 38, 0.8)");
+      trailGradient.addColorStop(1, "rgba(127, 29, 29, 0)");
+    } else {
+      trailGradient.addColorStop(0, "rgba(255,255,255,0)");
+      trailGradient.addColorStop(0.2, "rgba(203,213,225,0.75)");
+      trailGradient.addColorStop(0.5, "rgba(255,255,255,1)");
+      trailGradient.addColorStop(0.8, "rgba(203,213,225,0.75)");
+      trailGradient.addColorStop(1, "rgba(255,255,255,0)");
+    }
 
     ctx.strokeStyle = trailGradient;
-    ctx.lineWidth = 8 * (1 - progress * 0.35);
+    ctx.lineWidth = (special ? 14 : 9) * (1 - progress * 0.35);
     ctx.lineCap = "round";
+
+    // Extra glow for special attack
+    if (special) {
+      ctx.shadowColor = "#ef4444";
+      ctx.shadowBlur = 16;
+    }
 
     ctx.beginPath();
     ctx.arc(
@@ -159,15 +195,15 @@ export function drawHero(ctx, x, y, size) {
     ctx.rotate(angle);
 
     // Blade shadow
-    ctx.fillStyle = "#64748b";
-    ctx.fillRect(2, -2, reach, 5);
+    ctx.fillStyle = special ? "#7f1d1d" : "#64748b";
+    ctx.fillRect(2, -3, reach, 6);
 
     // Main blade
-    ctx.fillStyle = "#e2e8f0";
-    ctx.fillRect(2, -2, reach, 3);
+    ctx.fillStyle = special ? "#ef4444" : "#e2e8f0";
+    ctx.fillRect(2, -2, reach, 4);
 
     // Blade highlight
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = special ? "#fecaca" : "#ffffff";
     ctx.fillRect(5, -2, reach - 10, 1);
 
     // Gold guard
@@ -180,7 +216,7 @@ export function drawHero(ctx, x, y, size) {
 
     // Sparkle near end of swing
     if (rawProgress > 0.65) {
-      ctx.fillStyle = "#fef08a";
+      ctx.fillStyle = special ? "#fca5a5" : "#fef08a";
       ctx.globalAlpha = 1 - (rawProgress - 0.65) / 0.35;
       ctx.fillRect(reach - 2, -4, 5, 5);
       ctx.fillRect(reach, -7, 2, 2);
@@ -188,8 +224,7 @@ export function drawHero(ctx, x, y, size) {
     }
 
     ctx.restore();
-  }
- else {
+  } else {
     // Normal sword position
     ctx.fillStyle = "#e2e8f0";
     ctx.fillRect(x + size, y + size * 0.22, 3, size * 0.45);
@@ -200,6 +235,7 @@ export function drawHero(ctx, x, y, size) {
 
   ctx.lineWidth = 1;
 }
+
 
 
 // Draw zombie
