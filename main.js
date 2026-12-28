@@ -20,7 +20,6 @@ import {
   inputState,
   hitsWall,
   openChest,
-  levelUp,
   enemyScale,
   drawHUD,
   drawMenu
