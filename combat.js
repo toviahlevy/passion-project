@@ -10,7 +10,7 @@ export function heroSwing(dt) {
     hero.aframeD > 0 ||
     hero.aframeL > 0;
 
-  if (hero.acool <= 0 && keys[" "] && !isSwinging) {
+  if (hero.acool <= 0 && keys[" "] && !isSwinging && !keys["1"]) {
     if (keys["w"]) hero.aframeU = SWING_DURATION;
     else if (keys["d"]) hero.aframeR = SWING_DURATION;
     else if (keys["s"]) hero.aframeD = SWING_DURATION;
@@ -29,14 +29,21 @@ export function heroSwing(dt) {
 // Hero hits zombie
 let alreadyHit = false;
 
+
 export function zombieHit(mx, my) {
-  const isSwinging =
+  const normalSwing =
     hero.aframeU > 0 ||
     hero.aframeR > 0 ||
     hero.aframeD > 0 ||
     hero.aframeL > 0;
 
-  if (!isSwinging) {
+  const specialSwing =
+    hero.a1frameU > 0 ||
+    hero.a1frameR > 0 ||
+    hero.a1frameD > 0 ||
+    hero.a1frameL > 0;
+
+  if (!normalSwing && !specialSwing) {
     alreadyHit = false;
     return [mx, my];
   }
@@ -53,88 +60,37 @@ export function zombieHit(mx, my) {
     (zombie.y + zombie.size / 2) -
     (hero.y + hero.size / 2);
 
-  if (
-    hero.aframeU > 0 &&
-    dy < 0 &&
-    Math.abs(dx) < 35 &&
-    Math.abs(dy) < 55
-  ) {
-    zombie.health -= hero.damage;
-    alreadyHit = true;
-    my += 20;
+  let direction = "";
 
-  } else if (
-    hero.aframeR > 0 &&
-    dx > 0 &&
-    Math.abs(dx) < 55 &&
-    Math.abs(dy) < 35
-  ) {
-    zombie.health -= hero.damage;
-    alreadyHit = true;
-    mx += 20;
-
-  } else if (
-    hero.aframeD > 0 &&
-    dy > 0 &&
-    Math.abs(dx) < 35 &&
-    Math.abs(dy) < 55
-  ) {
-    zombie.health -= hero.damage;
-    alreadyHit = true;
-    my -= 20;
-
-  } else if (
-    hero.aframeL > 0 &&
-    dx < 0 &&
-    Math.abs(dx) < 55 &&
-    Math.abs(dy) < 35
-  ) {
-    zombie.health -= hero.damage;
-    alreadyHit = true;
-    mx -= 20;
+  if (hero.a1frameU > 0 && dy < 0 && Math.abs(dx) < 35 && Math.abs(dy) < 55) {
+    direction = "U";
+  } else if (hero.a1frameR > 0 && dx > 0 && Math.abs(dx) < 55 && Math.abs(dy) < 35) {
+    direction = "R";
+  } else if (hero.a1frameD > 0 && dy > 0 && Math.abs(dx) < 35 && Math.abs(dy) < 55) {
+    direction = "D";
+  } else if (hero.a1frameL > 0 && dx < 0 && Math.abs(dx) < 55 && Math.abs(dy) < 35) {
+    direction = "L";
+  } else if (hero.aframeU > 0 && dy < 0 && Math.abs(dx) < 35 && Math.abs(dy) < 55) {
+    direction = "U";
+  } else if (hero.aframeR > 0 && dx > 0 && Math.abs(dx) < 55 && Math.abs(dy) < 35) {
+    direction = "R";
+  } else if (hero.aframeD > 0 && dy > 0 && Math.abs(dx) < 35 && Math.abs(dy) < 55) {
+    direction = "D";
+  } else if (hero.aframeL > 0 && dx < 0 && Math.abs(dx) < 55 && Math.abs(dy) < 35) {
+    direction = "L";
   }
 
-if (
-    hero.a1frameU > 0 &&
-    dy < 0 &&
-    Math.abs(dx) < 35 &&
-    Math.abs(dy) < 55
-  ) {
-    zombie.health -= hero.damage*2;
-    alreadyHit = true;
-    my += 20;
+  if (direction) {
+    const damage = specialSwing ? hero.damage * 2 : hero.damage;
 
-  } else if (
-    hero.a1frameR > 0 &&
-    dx > 0 &&
-    Math.abs(dx) < 55 &&
-    Math.abs(dy) < 35
-  ) {
-    zombie.health -= hero.damage*2;
+    zombie.health -= damage;
     alreadyHit = true;
-    mx += 20;
 
-  } else if (
-    hero.a1frameD > 0 &&
-    dy > 0 &&
-    Math.abs(dx) < 35 &&
-    Math.abs(dy) < 55
-  ) {
-    zombie.health -= hero.damage*2;
-    alreadyHit = true;
-    my -= 20;
-
-  } else if (
-    hero.a1frameL > 0 &&
-    dx < 0 &&
-    Math.abs(dx) < 55 &&
-    Math.abs(dy) < 35
-  ) {
-    zombie.health -= hero.damage*2;
-    alreadyHit = true;
-    mx -= 20;
+    if (direction === "U") my += 20;
+    if (direction === "R") mx += 20;
+    if (direction === "D") my -= 20;
+    if (direction === "L") mx -= 20;
   }
-
 
   if (zombie.health <= 0) {
     gameState.a = 0;
@@ -151,11 +107,12 @@ export function a1(dt) {
     hero.a1frameD > 0 ||
     hero.a1frameL > 0;
 
-  if (hero.a1cool <= 0 && keys[" "] && !is1Swinging) {
+  // Activate special attack with Space + 1
+  if (hero.a1cool <= 0 && keys["1"] && !is1Swinging) {
     if (keys["w"]) hero.a1frameU = SWING_DURATION;
-    else if (keys["d"] && keys["1"]) hero.a1frameR = SWING_DURATION;
-    else if (keys["s"] && keys["1"]) hero.a1frameD = SWING_DURATION;
-    else if (keys["a"] && keys["1"]) hero.a1frameL = SWING_DURATION;
+    else if (keys["d"]) hero.a1frameR = SWING_DURATION;
+    else if (keys["s"]) hero.a1frameD = SWING_DURATION;
+    else if (keys["a"]) hero.a1frameL = SWING_DURATION;
     else hero.a1frameU = SWING_DURATION;
 
     hero.a1cool = 100;
