@@ -94,13 +94,80 @@ export function zombieHit(mx, my) {
     mx -= 20;
   }
 
+if (
+    hero.a1frameU > 0 &&
+    dy < 0 &&
+    Math.abs(dx) < 35 &&
+    Math.abs(dy) < 55
+  ) {
+    zombie.health -= hero.damage*2;
+    alreadyHit = true;
+    my += 20;
+
+  } else if (
+    hero.a1frameR > 0 &&
+    dx > 0 &&
+    Math.abs(dx) < 55 &&
+    Math.abs(dy) < 35
+  ) {
+    zombie.health -= hero.damage*2;
+    alreadyHit = true;
+    mx += 20;
+
+  } else if (
+    hero.a1frameD > 0 &&
+    dy > 0 &&
+    Math.abs(dx) < 35 &&
+    Math.abs(dy) < 55
+  ) {
+    zombie.health -= hero.damage*2;
+    alreadyHit = true;
+    my -= 20;
+
+  } else if (
+    hero.a1frameL > 0 &&
+    dx < 0 &&
+    Math.abs(dx) < 55 &&
+    Math.abs(dy) < 35
+  ) {
+    zombie.health -= hero.damage*2;
+    alreadyHit = true;
+    mx -= 20;
+  }
+
+
   if (zombie.health <= 0) {
     gameState.a = 0;
-    hero.xp += 5;
+    hero.gold += 10;
   }
 
   return [mx, my];
 }
+
+export function a1(dt) {
+  const is1Swinging =
+    hero.a1frameU > 0 ||
+    hero.a1frameR > 0 ||
+    hero.a1frameD > 0 ||
+    hero.a1frameL > 0;
+
+  if (hero.a1cool <= 0 && keys[" "] && !is1Swinging) {
+    if (keys["w"]) hero.a1frameU = SWING_DURATION;
+    else if (keys["d"] && keys["1"]) hero.a1frameR = SWING_DURATION;
+    else if (keys["s"] && keys["1"]) hero.a1frameD = SWING_DURATION;
+    else if (keys["a"] && keys["1"]) hero.a1frameL = SWING_DURATION;
+    else hero.a1frameU = SWING_DURATION;
+
+    hero.a1cool = 100;
+  }
+
+  if (hero.a1frameU > 0) hero.a1frameU = Math.max(0, hero.a1frameU - dt);
+  if (hero.a1frameR > 0) hero.a1frameR = Math.max(0, hero.a1frameR - dt);
+  if (hero.a1frameD > 0) hero.a1frameD = Math.max(0, hero.a1frameD - dt);
+  if (hero.a1frameL > 0) hero.a1frameL = Math.max(0, hero.a1frameL - dt);
+}
+
+
 
 // Zombie touches hero
 export function zombieDamage(dx, dy) {

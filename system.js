@@ -62,38 +62,34 @@ export function openChest() {
   ) {
     chest.open = true;
 
-    const reward = Math.floor(Math.random() * 5);
+    const reward = Math.floor(Math.random() * 9)+1;
 
-    if (reward < 4) {
-      hero.xp += reward;
+    if (reward < 9) {
+      hero.gold += reward;
       chest.rewardType = "gold";
-    } else {
-      hero.damage += 0.1;
-      chest.rewardType = "sword";
+    } else if (hero.gold>25) {
+          hero.damage += 1;
+          hero.abilities+=1;
+      } else {
+        hero.gold+=10
+      }
+        
     }
   }
-}
 
-// Level up
-export function levelUp() {
-  let xpNeeded = Math.floor(Math.sqrt(hero.level * 25));
 
-  while (hero.xp >= xpNeeded) {
-    hero.xp -= xpNeeded;
-    hero.level += 1;
-    hero.damage += 1;
-    hero.maxHealth += 1;
-    hero.health = hero.maxHealth;
 
-    xpNeeded = Math.floor(Math.sqrt(hero.level * 25));
-  }
-}
 
 // Enemy scaling
 export function enemyScale() {
-  zombie.speed = 1 + hero.time * 0.005;
-  zombie.damage = 1 + Math.floor(hero.time / 60);
-  zombie.maxHealth = 5 + Math.floor(hero.time / 30);
+  if (hero.gold>25) {
+    zombie.damage=2;
+    zombie.health=6;
+    zombie.speed=2.5;
+
+  } else if (hero.gold>=50) {
+    zombie.health=7;
+  }
 }
 
 // HUD

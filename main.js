@@ -44,7 +44,6 @@ function update(dt) {
 
   hero.acool -= frameScale;
   hero.iframe -= frameScale;
-  hero.time += dt;
 
   enemyScale();
 

@@ -13,10 +13,16 @@ export const hero = {
   aframeR: 0,
   aframeD: 0,
   aframeL: 0,
+  a1frameU: 0,
+  a1frameR: 0,
+  a1frameD: 0,
+  a1frameL: 0,
   acool: 0,
-  xp: 0,
-  level: 1,
-  time: 0
+  a1cool: 0,
+  a2cool: 0,
+  a3cool: 0,
+  gold: 0,
+  abilities: 0
 };
 
 export const SWING_DURATION = 0.2;
