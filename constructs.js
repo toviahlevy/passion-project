@@ -148,24 +148,26 @@ export function drawHero(ctx, x, y, size) {
     ctx.translate(pivotX, pivotY);
 
     // Gradient fades at both ends, with a bright center
-    const trailGradient = ctx.createLinearGradient(
-      0, -reach * 0.85,
-      0, reach * 0.85
-    );
+    
+const trailGradient = ctx.createLinearGradient(
+  -reach * 0.85, 0,
+  reach * 0.85, 0
+);
 
-    if (special) {
-      trailGradient.addColorStop(0, "rgba(127, 29, 29, 0)");
-      trailGradient.addColorStop(0.2, "rgba(220, 38, 38, 0.8)");
-      trailGradient.addColorStop(0.5, "rgba(255, 80, 100, 1)");
-      trailGradient.addColorStop(0.8, "rgba(220, 38, 38, 0.8)");
-      trailGradient.addColorStop(1, "rgba(127, 29, 29, 0)");
-    } else {
-      trailGradient.addColorStop(0, "rgba(255,255,255,0)");
-      trailGradient.addColorStop(0.2, "rgba(203,213,225,0.75)");
-      trailGradient.addColorStop(0.5, "rgba(255,255,255,1)");
-      trailGradient.addColorStop(0.8, "rgba(203,213,225,0.75)");
-      trailGradient.addColorStop(1, "rgba(255,255,255,0)");
-    }
+if (special) {
+  trailGradient.addColorStop(0, "rgba(127, 29, 29, 0)");
+  trailGradient.addColorStop(0.2, "rgba(220, 38, 38, 0.8)");
+  trailGradient.addColorStop(0.5, "rgba(255, 80, 100, 1)");
+  trailGradient.addColorStop(0.8, "rgba(220, 38, 38, 0.8)");
+  trailGradient.addColorStop(1, "rgba(127, 29, 29, 0)");
+} else {
+  trailGradient.addColorStop(0, "rgba(255,255,255,0)");
+  trailGradient.addColorStop(0.2, "rgba(203,213,225,0.75)");
+  trailGradient.addColorStop(0.5, "rgba(255,255,255,1)");
+  trailGradient.addColorStop(0.8, "rgba(203,213,225,0.75)");
+  trailGradient.addColorStop(1, "rgba(255,255,255,0)");
+}
+
 
     ctx.strokeStyle = trailGradient;
     ctx.lineWidth = (special ? 14 : 9) * (1 - progress * 0.35);
