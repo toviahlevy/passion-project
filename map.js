@@ -69,15 +69,14 @@ export function pickNewRoom() {
   gameState.currentBiome = Math.floor(Math.random() * 2);
   gameState.currentRoom = ROOMS[gameState.currentBiome];
 
-  gameState.a = Math.floor(Math.random() * 2 + 2);
-  gameState.b = Math.floor(Math.random() * 2 + 2);
-  gameState.c = Math.floor(Math.random() * 2 + 2);
-  gameState.d = Math.floor(Math.random() * 2 + 2);
+  gameState.a = Math.floor(Math.random() * 2 + 3);
+  gameState.b = Math.floor(Math.random() * 2 + 3);
+  gameState.c = Math.floor(Math.random() * 2 + 3);
+  gameState.d = Math.floor(Math.random() * 2 + 3);
 
   applyBiomeStyle();
 
   chest.open = false;
   chest.rewardType = "";
 
-  enemy.cHealth = enemy.zMaxHealth;
 }
