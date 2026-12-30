@@ -1,6 +1,6 @@
 import { keys } from "./system.js";
 import { gameState } from "./map.js";
-import { hero, zombie, SWING_DURATION } from "./constructs.js";
+import { hero, enemy, SWING_DURATION } from "./constructs.js";
 
 // Hero swings sword
 export function heroSwing(dt) {
@@ -131,21 +131,21 @@ export function zombieDamage(dx, dy) {
   if (
     gameState.a === 2 &&
     hero.iframe <= 0 &&
-    Math.abs(zombie.x - hero.x) < 26 &&
-    Math.abs(zombie.y - hero.y) < 26
+    Math.abs(enemy.x - hero.x) < 26 &&
+    Math.abs(enemy.y - hero.y) < 26
   ) {
-    hero.health -= zombie.damage;
+    hero.health -= enemy.zDamage;
     hero.iframe = 60;
 
-    if (hero.y >= zombie.y) {
+    if (hero.y >= enemy.y) {
       dy += 20;
-    } else if (zombie.y >= hero.y) {
+    } else if (enemy.y >= hero.y) {
       dy -= 20;
     }
 
-    if (hero.x >= zombie.x) {
+    if (hero.x >= enemy.x) {
       dx += 20;
-    } else if (zombie.x >= hero.x) {
+    } else if (enemy.x >= hero.x) {
       dx -= 20;
     }
   }

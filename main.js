@@ -1,9 +1,10 @@
 import {
   hero,
-  zombie,
+  enemy,
   chest,
   drawHero,
   drawZombie,
+  drawSkeleton,
   drawChest
 } from "./constructs.js";
 
@@ -72,16 +73,16 @@ function update(dt) {
   let my = 0;
 
   if (gameState.a === 2) {
-    if (hero.x > zombie.x) {
-      mx += zombie.speed * frameScale;
-    } else if (hero.x < zombie.x) {
-      mx -= zombie.speed * frameScale;
+    if (hero.x > enemy.x) {
+      mx += enemy.speed * frameScale;
+    } else if (hero.x < enemy.x) {
+      mx -= enemy.speed * frameScale;
     }
 
-    if (hero.y > zombie.y) {
-      my += zombie.speed * frameScale;
-    } else if (hero.y < zombie.y) {
-      my -= zombie.speed * frameScale;
+    if (hero.y > enemy.y) {
+      my += enemy.speed * frameScale;
+    } else if (hero.y < enemy.y) {
+      my -= enemy.speed * frameScale;
     }
   }
 
@@ -98,12 +99,12 @@ function update(dt) {
   }
 
   // Zombie movement
-  if (!hitsWall(zombie.x + mx, zombie.y, zombie.size)) {
-    zombie.x += mx;
+  if (!hitsWall(enemy.x + mx, enemy.y, enemy.size)) {
+    enemy.x += mx;
   }
 
-  if (!hitsWall(zombie.x, zombie.y + my, zombie.size)) {
-    zombie.y += my;
+  if (!hitsWall(enemy.x, enemy.y + my, enemy.size)) {
+    enemy.y += my;
   }
 
   // Room transitions
@@ -126,7 +127,7 @@ function update(dt) {
   if (changedRoom) {
     pickNewRoom();
     enemyScale();
-    zombie.health = zombie.maxHealth;
+    enemy.cHealth = enemy.zMaxHealth;
   }
 }
 
@@ -151,13 +152,18 @@ function draw() {
 
   drawHero(ctx, hero.x, hero.y, hero.size);
 
-  if (gameState.a === 2) {
-    drawZombie(ctx, zombie.x, zombie.y, zombie.size);
-  }
+  
 
-  if (gameState.a === 3) {
+  if (gameState.a === 2) {
     drawChest(ctx, chest.x, chest.y, chest.size);
   }
+  if (gameState.a === 3) {
+    drawZombie(ctx, enemy.x, enemy.y, 26);
+    enemy.cHealth=enemy.zMaxHealth;
+  }
+  if (gameState.a === 4) {
+    drawSkeleton(ctx, enemy.x, enemy.y, 26);
+  } 
 
   drawHUD(ctx);
   drawMenu(ctx, canvas);

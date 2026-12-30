@@ -1,4 +1,4 @@
-import { hero, zombie, chest } from "./constructs.js";
+import { hero, enemy, chest } from "./constructs.js";
 import { TILE, gameState } from "./map.js";
 
 // Keyboard input
@@ -83,12 +83,12 @@ export function openChest() {
 // Enemy scaling
 export function enemyScale() {
   if (hero.gold>25) {
-    zombie.damage=2;
-    zombie.health=6;
-    zombie.speed=2.5;
+    enemy.zDamage=2;
+    enemy.zMaxHealth=6;
+    enemy.speed=2.5;
 
   } else if (hero.gold>=50) {
-    zombie.health=7;
+    enemy.zMaxHealth=7;
   }
 }
 

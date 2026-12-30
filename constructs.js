@@ -29,15 +29,16 @@ export const SWING_DURATION = 0.2;
 
 
 // Zombie
-export const zombie = {
+export const enemy = {
   x: 100,
   y: 100,
+  type: "zombie",
   size: 26,
   speed: 1,
   color: "#FF0000",
-  maxHealth: 5,
-  health: 5,
-  damage: 1,
+  zMaxHealth: 5,
+  cHealth: 5,
+  zDamage: 1,
   iframe: 0
 };
 
@@ -149,9 +150,15 @@ export function drawHero(ctx, x, y, size) {
 
     // Gradient fades at both ends, with a bright center
     
+
+const gradientAngle = startAngle - 1.35;
+
+const gradientX = Math.cos(gradientAngle) * reach * 0.85;
+const gradientY = Math.sin(gradientAngle) * reach * 0.85;
+
 const trailGradient = ctx.createLinearGradient(
-  -reach * 0.85, 0,
-  reach * 0.85, 0
+  -gradientX, -gradientY,
+  gradientX, gradientY
 );
 
 if (special) {
@@ -167,6 +174,7 @@ if (special) {
   trailGradient.addColorStop(0.8, "rgba(203,213,225,0.75)");
   trailGradient.addColorStop(1, "rgba(255,255,255,0)");
 }
+
 
 
     ctx.strokeStyle = trailGradient;
@@ -390,4 +398,116 @@ export function drawChest(ctx, x, y, size) {
     ctx.fillStyle = "#713f12";
     ctx.fillRect(x + size / 2 - 1, y + 16, 2, 3);
   }
+}
+
+
+export function drawSkeleton(ctx, x, y, size) {
+  ctx.save();
+
+  // Scale sprite to fit the requested size
+  ctx.translate(x, y);
+  ctx.scale(size / 32, size / 32);
+
+  // Outline / shadow color
+  const outline = "#292526";
+  const bone = "#eee9df";
+  const shade = "#bdb8b0";
+
+  // Skull outline
+  ctx.fillStyle = outline;
+  ctx.fillRect(6, 1, 20, 15);
+  ctx.fillRect(4, 4, 24, 10);
+  ctx.fillRect(8, 15, 16, 4);
+
+  // Skull
+  ctx.fillStyle = bone;
+  ctx.fillRect(8, 2, 16, 12);
+  ctx.fillRect(6, 5, 20, 7);
+  ctx.fillRect(10, 13, 12, 4);
+
+  // Skull shading
+  ctx.fillStyle = shade;
+  ctx.fillRect(6, 6, 3, 6);
+  ctx.fillRect(9, 13, 3, 3);
+
+  // Eyes
+  ctx.fillStyle = outline;
+  ctx.fillRect(9, 7, 5, 5);
+  ctx.fillRect(18, 7, 5, 5);
+
+  // Nose
+  ctx.fillRect(15, 12, 2, 2);
+
+  // Teeth
+  ctx.fillStyle = bone;
+  ctx.fillRect(11, 14, 3, 3);
+  ctx.fillRect(15, 14, 3, 3);
+  ctx.fillRect(19, 14, 3, 3);
+
+  // Neck
+  ctx.fillStyle = outline;
+  ctx.fillRect(12, 17, 8, 4);
+  ctx.fillStyle = bone;
+  ctx.fillRect(13, 17, 6, 3);
+
+  // Rib cage outline
+  ctx.fillStyle = outline;
+  ctx.fillRect(7, 20, 18, 13);
+  ctx.fillRect(4, 22, 5, 9);
+  ctx.fillRect(23, 22, 5, 9);
+
+  // Rib cage
+  ctx.fillStyle = bone;
+  ctx.fillRect(9, 21, 14, 10);
+  ctx.fillRect(6, 23, 3, 6);
+  ctx.fillRect(23, 23, 3, 6);
+
+  // Ribs
+  ctx.fillStyle = shade;
+  ctx.fillRect(10, 23, 5, 2);
+  ctx.fillRect(17, 23, 5, 2);
+  ctx.fillRect(10, 27, 5, 2);
+  ctx.fillRect(17, 27, 5, 2);
+
+  // Spine
+  ctx.fillStyle = bone;
+  ctx.fillRect(15, 20, 2, 11);
+
+  // Arms
+  ctx.fillStyle = outline;
+  ctx.fillRect(2, 24, 5, 9);
+  ctx.fillRect(25, 24, 5, 9);
+
+  ctx.fillStyle = bone;
+  ctx.fillRect(3, 24, 3, 7);
+  ctx.fillRect(26, 24, 3, 7);
+
+  // Hands
+  ctx.fillStyle = outline;
+  ctx.fillRect(2, 31, 5, 3);
+  ctx.fillRect(25, 31, 5, 3);
+
+  ctx.fillStyle = bone;
+  ctx.fillRect(3, 31, 3, 2);
+  ctx.fillRect(26, 31, 3, 2);
+
+  // Legs
+  ctx.fillStyle = outline;
+  ctx.fillRect(9, 31, 6, 8);
+  ctx.fillRect(17, 31, 6, 8);
+
+  ctx.fillStyle = bone;
+  ctx.fillRect(10, 32, 4, 5);
+  ctx.fillRect(18, 32, 4, 5);
+
+  // Feet
+  ctx.fillStyle = outline;
+  ctx.fillRect(7, 37, 8, 3);
+  ctx.fillRect(17, 37, 8, 3);
+
+  ctx.fillStyle = bone;
+  ctx.fillRect(9, 37, 5, 1);
+  ctx.fillRect(18, 37, 5, 1);
+
+  ctx.restore();
 }

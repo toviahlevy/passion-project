@@ -1,4 +1,4 @@
-import { zombie, chest } from "./constructs.js";
+import { enemy, chest } from "./constructs.js";
 
 export const TILE = 40;
 
@@ -79,5 +79,5 @@ export function pickNewRoom() {
   chest.open = false;
   chest.rewardType = "";
 
-  zombie.health = zombie.maxHealth;
+  enemy.cHealth = enemy.zMaxHealth;
 }
