@@ -159,9 +159,10 @@ const gradientAngle = startAngle - 1.35;
 const gradientX = Math.cos(gradientAngle) * reach * 0.85;
 const gradientY = Math.sin(gradientAngle) * reach * 0.85;
 
+
 const trailGradient = ctx.createLinearGradient(
-  -gradientX, -gradientY,
-  gradientX, gradientY
+  -reach * 0.85, 0,
+  reach * 0.85, 0
 );
 
 if (special) {
@@ -177,6 +178,7 @@ if (special) {
   trailGradient.addColorStop(0.8, "rgba(203,213,225,0.75)");
   trailGradient.addColorStop(1, "rgba(255,255,255,0)");
 }
+
 
 
 
