@@ -10,7 +10,7 @@ export function heroSwing(dt) {
     hero.aframeD > 0 ||
     hero.aframeL > 0;
 
-  if (hero.acool <= 0 && keys[" "] && !isSwinging && !keys["1"]) {
+  if (hero.acool <= 0 && keys[" "] && !isSwinging && !keys["l"]) {
     if (keys["w"]) hero.aframeU = SWING_DURATION;
     else if (keys["d"]) hero.aframeR = SWING_DURATION;
     else if (keys["s"]) hero.aframeD = SWING_DURATION;
@@ -108,7 +108,7 @@ export function a1(dt) {
     hero.a1frameL > 0;
 
   // Activate special attack with Space + 1
-  if (hero.a1cool <= 0 && keys["1"] && !is1Swinging) {
+  if (hero.a1cool <= 0 && keys["l"] && !is1Swinging) {
     if (keys["w"]) hero.a1frameU = SWING_DURATION;
     else if (keys["d"]) hero.a1frameR = SWING_DURATION;
     else if (keys["s"]) hero.a1frameD = SWING_DURATION;
