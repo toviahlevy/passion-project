@@ -30,7 +30,7 @@ export function heroSwing(dt) {
 let alreadyHit = false;
 
 
-export function zombieHit(mx, my) {
+export function enemyHit(mx, my) {
   const normalSwing =
     hero.aframeU > 0 ||
     hero.aframeR > 0 ||
@@ -83,7 +83,7 @@ export function zombieHit(mx, my) {
   if (direction) {
     const damage = specialSwing ? hero.damage * 2 : hero.damage;
 
-    zombie.health -= damage;
+    enemy.cHealth -= damage;
     alreadyHit = true;
 
     if (direction === "U") my += 20;
@@ -92,7 +92,7 @@ export function zombieHit(mx, my) {
     if (direction === "L") mx -= 20;
   }
 
-  if (zombie.health <= 0) {
+  if (enemy.cHealth <= 0) {
     gameState.a = 0;
     hero.gold += 10;
   }
@@ -126,14 +126,22 @@ export function a1(dt) {
 
 
 
-// Zombie touches hero
-export function zombieDamage(dx, dy) {
+// Enemy touches hero
+export function enemyHitsHero(dx, dy) {
   if (
     gameState.a === 2 &&
     hero.iframe <= 0 &&
     Math.abs(enemy.x - hero.x) < 26 &&
     Math.abs(enemy.y - hero.y) < 26
   ) {
+    hero.iframe = 60;
+    if (enemy.type == "zombie") {
+      hero.health -= enemy.zDamage;
+      
+    } else if (enemy.type == "skeleton") {
+      hero.health -= enemy.sDamage;
+      
+    }
     hero.health -= enemy.zDamage;
     hero.iframe = 60;
 

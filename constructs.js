@@ -28,17 +28,20 @@ export const hero = {
 export const SWING_DURATION = 0.2;
 
 
-// Zombie
+// Enemy
 export const enemy = {
   x: 100,
   y: 100,
   type: "zombie",
   size: 26,
-  speed: 1,
   color: "#FF0000",
-  zMaxHealth: 5,
   cHealth: 5,
+  zMaxHealth: 5,
   zDamage: 1,
+  zSpeed: 1,
+  sMaxHealth: 3,
+  sDamage: 1,
+  sSpeed: 2,
   iframe: 0
 };
 
