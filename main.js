@@ -72,20 +72,32 @@ function update(dt) {
   let mx = 0;
   let my = 0;
 
-  if (gameState.object === 2) {
+  if (gameState.object === 3) {
+    
     if (hero.x > enemy.x) {
-      mx += enemy.speed * frameScale;
+      mx += enemy.zSpeed * frameScale;
     } else if (hero.x < enemy.x) {
-      mx -= enemy.speed * frameScale;
+      mx -= enemy.zSpeed * frameScale;
     }
 
     if (hero.y > enemy.y) {
-      my += enemy.speed * frameScale;
+      my += enemy.zSpeed * frameScale;
     } else if (hero.y < enemy.y) {
-      my -= enemy.speed * frameScale;
+      my -= enemy.zSpeed * frameScale;
+    }
+  } else if (gameState.object === 4) {
+    if (hero.x > enemy.x) {
+      mx += enemy.sSpeed * frameScale;
+    } else if (hero.x < enemy.x) {
+      mx -= enemy.sSpeed * frameScale;
+    }
+
+    if (hero.y > enemy.y) {
+      my += enemy.sSpeed * frameScale;
+    } else if (hero.y < enemy.y) {
+      my -= enemy.sSpeed * frameScale;
     }
   }
-
   [mx, my] = enemyHit(mx, my);
   [dx, dy] = enemyHitsHero(dx, dy);
 
@@ -98,7 +110,7 @@ function update(dt) {
     hero.y += dy;
   }
 
-  // Zombie movement
+  // enemy movement
   if (!hitsWall(enemy.x + mx, enemy.y, enemy.size)) {
     enemy.x += mx;
   }
@@ -127,9 +139,12 @@ function update(dt) {
   if (changedRoom) {
     pickNewRoom();
     enemyScale();
-    enemy.cHealth = enemy.zMaxHealth;
-  }
+    enemy.cHealth = enemy.type === "skeleton"
+  ? enemy.sMaxHealth
+  : enemy.zMaxHealth;
+  } 
 }
+
 
 // Draw everything
 function draw() {
@@ -159,7 +174,6 @@ function draw() {
   }
   if (gameState.object === 3) {
     drawZombie(ctx, enemy.x, enemy.y, 26);
-    enemy.cHealth=enemy.zMaxHealth;
   }
   if (gameState.object === 4) {
     drawSkeleton(ctx, enemy.x, enemy.y, 26);

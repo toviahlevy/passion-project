@@ -72,7 +72,15 @@ export function pickNewRoom() {
 
   chest.open = false;
   chest.rewardType = "";
-  enemy.x=320;
-  enemy.y=270;
+  enemy.x = 320;
+  enemy.y = 270;
+
+if (gameState.object === 4) {
+  enemy.type = "skeleton";
+  enemy.cHealth = enemy.sMaxHealth;
+} else if (gameState.object === 3) {
+  enemy.type = "zombie";
+  enemy.cHealth = enemy.zMaxHealth;
+}
 
 }

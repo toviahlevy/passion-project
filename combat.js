@@ -48,7 +48,7 @@ export function enemyHit(mx, my) {
     return [mx, my];
   }
 
-  if (alreadyHit || gameState.object !== 2) {
+  if (alreadyHit || gameState.object !== 3 && gameState.object !== 4) {
     return [mx, my];
   }
 
@@ -129,7 +129,7 @@ export function a1(dt) {
 // Enemy touches hero
 export function enemyHitsHero(dx, dy) {
   if (
-    gameState.object === 2 &&
+    (gameState.object === 3 || gameState.object === 4) &&
     hero.iframe <= 0 &&
     Math.abs(enemy.x - hero.x) < 26 &&
     Math.abs(enemy.y - hero.y) < 26
