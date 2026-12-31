@@ -196,7 +196,7 @@ function loop(timestamp) {
     ctx.textAlign = "center";
 
     ctx.fillText(
-      "GAME OVER",
+      "GAME OVER: You got " + hero.gold + " gold",
       canvas.width / 2,
       canvas.height / 2
     );
