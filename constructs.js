@@ -160,7 +160,7 @@ export function drawHero(ctx, x, y, size) {
     // Choose gradient direction based on slash direction
     let trailGradient;
 
-    if (hSlash) {
+    if (!hSlash) {
       // Horizontal gradient for left and right
       trailGradient = ctx.createLinearGradient(
         -reach * 0.85, 0,
