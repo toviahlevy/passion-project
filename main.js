@@ -72,7 +72,7 @@ function update(dt) {
   let mx = 0;
   let my = 0;
 
-  if (gameState.a === 2) {
+  if (gameState.object === 2) {
     if (hero.x > enemy.x) {
       mx += enemy.speed * frameScale;
     } else if (hero.x < enemy.x) {
@@ -154,14 +154,14 @@ function draw() {
 
   
 
-  if (gameState.a === 2) {
+  if (gameState.object === 2) {
     drawChest(ctx, chest.x, chest.y, chest.size);
   }
-  if (gameState.a === 3) {
+  if (gameState.object === 3) {
     drawZombie(ctx, enemy.x, enemy.y, 26);
     enemy.cHealth=enemy.zMaxHealth;
   }
-  if (gameState.a === 4) {
+  if (gameState.object === 4) {
     drawSkeleton(ctx, enemy.x, enemy.y, 26);
   } 
 

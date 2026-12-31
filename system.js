@@ -54,7 +54,7 @@ export function hitsWall(nx, ny, size) {
 
 // Open chest
 export function openChest() {
-  if (gameState.a !== 3 || chest.open) return;
+  if (gameState.object !== 3 || chest.open) return;
 
   if (
     Math.abs(hero.x - chest.x) < 10 &&

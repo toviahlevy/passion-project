@@ -48,7 +48,7 @@ export function enemyHit(mx, my) {
     return [mx, my];
   }
 
-  if (alreadyHit || gameState.a !== 2) {
+  if (alreadyHit || gameState.object !== 2) {
     return [mx, my];
   }
 
@@ -93,7 +93,7 @@ export function enemyHit(mx, my) {
   }
 
   if (enemy.cHealth <= 0) {
-    gameState.a = 0;
+    gameState.object = 0;
     hero.gold += 10;
   }
 
@@ -129,7 +129,7 @@ export function a1(dt) {
 // Enemy touches hero
 export function enemyHitsHero(dx, dy) {
   if (
-    gameState.a === 2 &&
+    gameState.object === 2 &&
     hero.iframe <= 0 &&
     Math.abs(enemy.x - hero.x) < 26 &&
     Math.abs(enemy.y - hero.y) < 26
@@ -142,7 +142,6 @@ export function enemyHitsHero(dx, dy) {
       hero.health -= enemy.sDamage;
       
     }
-    hero.health -= enemy.zDamage;
     hero.iframe = 60;
 
     if (hero.y >= enemy.y) {

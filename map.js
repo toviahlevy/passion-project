@@ -51,10 +51,7 @@ export const BIOMES = {
 
 // Shared game state
 export const gameState = {
-  a: 0,
-  b: 0,
-  c: 0,
-  d: 0,
+  object: 0,
   currentBiome: 0,
   currentRoom: ROOMS[0]
 };
@@ -69,14 +66,13 @@ export function pickNewRoom() {
   gameState.currentBiome = Math.floor(Math.random() * 2);
   gameState.currentRoom = ROOMS[gameState.currentBiome];
 
-  gameState.a = Math.floor(Math.random() * 2 + 3);
-  gameState.b = Math.floor(Math.random() * 2 + 3);
-  gameState.c = Math.floor(Math.random() * 2 + 3);
-  gameState.d = Math.floor(Math.random() * 2 + 3);
+  gameState.object = Math.floor(Math.random() * 3 + 2);
 
   applyBiomeStyle();
 
   chest.open = false;
   chest.rewardType = "";
+  enemy.x=320;
+  enemy.y=270;
 
 }
