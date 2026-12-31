@@ -102,24 +102,29 @@ export function drawHero(ctx, x, y, size) {
 
   // Find active swing direction
   let activeFrame = 0;
+  let horizontalSlash = false;
   let startAngle = 0;
   let special = false;
 
   // Special attack takes priority
   if (hero.a1frameU > 0) {
     activeFrame = hero.a1frameU;
+    horizontalSlash = false;
     startAngle = -0.2;
     special = true;
   } else if (hero.a1frameR > 0) {
     activeFrame = hero.a1frameR;
+    horizontalSlash = true;
     startAngle = 1.37;
     special = true;
   } else if (hero.a1frameD > 0) {
     activeFrame = hero.a1frameD;
+    horizontalSlash = false;
     startAngle = 2.94;
     special = true;
   } else if (hero.a1frameL > 0) {
     activeFrame = hero.a1frameL;
+    horizontalSlash = false;
     startAngle = -1.77;
     special = true;
   } else if (hero.aframeU > 0) {
@@ -149,7 +154,14 @@ export function drawHero(ctx, x, y, size) {
 
     // Draw stationary slash trail
     ctx.save();
-    ctx.translate(pivotX, pivotY);
+ctx.translate(pivotX, pivotY);
+
+// Scale crescent based on slash direction
+if (horizontalSlash) {
+  ctx.scale(1.3, 1);
+} else {
+  ctx.scale(1, 1.3);
+}
 
     // Gradient fades at both ends, with a bright center
     
