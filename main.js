@@ -86,8 +86,8 @@ function update(dt) {
     }
   }
 
-  [mx, my] = zombieHit(mx, my);
-  [dx, dy] = zombieDamage(dx, dy);
+  [mx, my] = enemyHit(mx, my);
+  [dx, dy] = enemyHitsHero(dx, dy);
 
   // Hero movement
   if (!hitsWall(hero.x + dx, hero.y, hero.size)) {
