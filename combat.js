@@ -26,7 +26,7 @@ export function heroSwing(dt) {
   if (hero.aframeL > 0) hero.aframeL = Math.max(0, hero.aframeL - dt);
 }
 
-// Hero hits zombie
+// Hero hits enemy
 let alreadyHit = false;
 
 
@@ -53,11 +53,11 @@ export function enemyHit(mx, my) {
   }
 
   const dx =
-    (zombie.x + zombie.size / 2) -
+    (enemy.x + enemy.size / 2) -
     (hero.x + hero.size / 2);
 
   const dy =
-    (zombie.y + zombie.size / 2) -
+    (enemy.y + enemy.size / 2) -
     (hero.y + hero.size / 2);
 
   let direction = "";
