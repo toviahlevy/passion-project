@@ -31,7 +31,10 @@ import {
   heroSwing,
   enemyHit,
   enemyHitsHero,
-  a1
+  a1,
+  a2,
+  drawA2,
+  a3
 } from "./combat.js";
 
 const canvas = document.getElementById("game");
@@ -55,19 +58,23 @@ function update(dt) {
 
   heroSwing(dt);
   a1(dt);
+  a2(dt);
+  a3(dt);
   openChest();
 
   let dx = 0;
   let dy = 0;
 
-  if (keys["w"]) dy -= hero.speed * frameScale;
-  if (keys["s"]) dy += hero.speed * frameScale;
-  if (keys["a"]) dx -= hero.speed * frameScale;
-  if (keys["d"]) dx += hero.speed * frameScale;
+  if (!hero.dashActive) {
+    if (keys["w"]) dy -= hero.speed * frameScale;
+    if (keys["s"]) dy += hero.speed * frameScale;
+    if (keys["a"]) dx -= hero.speed * frameScale;
+    if (keys["d"]) dx += hero.speed * frameScale;
 
-  if (dx !== 0 && dy !== 0) {
-    dx *= 0.7071;
-    dy *= 0.7071;
+    if (dx !== 0 && dy !== 0) {
+      dx *= 0.7071;
+      dy *= 0.7071;
+    }
   }
 
   let mx = 0;
@@ -185,6 +192,7 @@ function draw() {
 
   drawHUD(ctx);
   drawMenu(ctx, canvas);
+  drawA2(ctx);
 }
 
 // Game loop

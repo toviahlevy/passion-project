@@ -101,30 +101,189 @@ export function enemyHit(mx, my) {
 }
 
 export function a1(dt) {
-  const is1Swinging =
+  if (hero.abilities>=1) {
+    const is1Swinging =
     hero.a1frameU > 0 ||
     hero.a1frameR > 0 ||
     hero.a1frameD > 0 ||
     hero.a1frameL > 0;
 
   // Activate special attack with Space + 1
-  if (hero.a1cool <= 0 && keys["l"] && !is1Swinging) {
-    if (keys["w"]) hero.a1frameU = SWING_DURATION;
-    else if (keys["d"]) hero.a1frameR = SWING_DURATION;
-    else if (keys["s"]) hero.a1frameD = SWING_DURATION;
-    else if (keys["a"]) hero.a1frameL = SWING_DURATION;
-    else hero.a1frameU = SWING_DURATION;
+    if (hero.a1cool <= 0 && keys["l"] && !is1Swinging) {
+      if (keys["w"]) hero.a1frameU = SWING_DURATION;
+      else if (keys["d"]) hero.a1frameR = SWING_DURATION;
+      else if (keys["s"]) hero.a1frameD = SWING_DURATION;
+      else if (keys["a"]) hero.a1frameL = SWING_DURATION;
+      else hero.a1frameU = SWING_DURATION;
 
-    hero.a1cool = 100;
+      hero.a1cool = 100;
+    }
+
+    if (hero.a1frameU > 0) hero.a1frameU = Math.max(0, hero.a1frameU - dt);
+    if (hero.a1frameR > 0) hero.a1frameR = Math.max(0, hero.a1frameR - dt);
+    if (hero.a1frameD > 0) hero.a1frameD = Math.max(0, hero.a1frameD - dt);
+    if (hero.a1frameL > 0) hero.a1frameL = Math.max(0, hero.a1frameL - dt);
+  }
+}
+
+// Crescent projectile slash
+
+export function a2(dt) {
+  const range = 100;
+  const speed = 350;
+  const hitRadius = 22;
+
+  // Activate with comma
+  if (keys[","] && hero.a2cool <= 0 && !hero.a2active) {
+    let dx = 0;
+    let dy = 0;
+
+    if (keys["w"]) dy = -1;
+    else if (keys["s"]) dy = 1;
+    else if (keys["a"]) dx = -1;
+    else if (keys["d"]) dx = 1;
+    else dy = -1;
+
+    hero.a2x = hero.x + hero.size / 2;
+    hero.a2y = hero.y + hero.size / 2;
+    hero.a2dx = dx;
+    hero.a2dy = dy;
+    hero.a2distance = 0;
+    hero.a2angle = Math.atan2(dy, dx);
+
+    hero.a2active = true;
+    hero.a2cool = 100;
   }
 
-  if (hero.a1frameU > 0) hero.a1frameU = Math.max(0, hero.a1frameU - dt);
-  if (hero.a1frameR > 0) hero.a1frameR = Math.max(0, hero.a1frameR - dt);
-  if (hero.a1frameD > 0) hero.a1frameD = Math.max(0, hero.a1frameD - dt);
-  if (hero.a1frameL > 0) hero.a1frameL = Math.max(0, hero.a1frameL - dt);
+  if (!hero.a2active) return;
+
+  const movement = speed * dt;
+
+  hero.a2x += hero.a2dx * movement;
+  hero.a2y += hero.a2dy * movement;
+  hero.a2distance += movement;
+
+  // Check enemy collision
+  if (
+    (gameState.object === 3 || gameState.object === 4 || gameState.object === 5) &&
+    Math.abs(hero.a2x - (enemy.x + enemy.size / 2)) < hitRadius + enemy.size / 2 &&
+    Math.abs(hero.a2y - (enemy.y + enemy.size / 2)) < hitRadius + enemy.size / 2
+  ) {
+    enemy.cHealth -= hero.damage * 2;
+    hero.a2active = false;
+
+    if (enemy.cHealth <= 0) {
+      gameState.object = 0;
+      hero.gold += 10;
+    }
+
+    return;
+  }
+
+  // End projectile after 100 pixels
+  if (hero.a2distance >= range) {
+    hero.a2active = false;
+  }
 }
 
 
+export function drawA2(ctx) {
+  if (!hero.a2active) return;
+
+  ctx.save();
+
+  ctx.translate(hero.a2x, hero.a2y);
+  ctx.rotate(hero.a2angle);
+
+  // Glow
+  ctx.shadowColor = "#67e8f9";
+  ctx.shadowBlur = 15;
+
+  // Crescent shape
+  ctx.beginPath();
+  ctx.arc(0, 0, 15, -1.2, 1.2);
+  ctx.arc(7, 0, 12, 1.1, -1.1, true);
+  ctx.closePath();
+
+  const gradient = ctx.createLinearGradient(-12, 0, 15, 0);
+  gradient.addColorStop(0, "#38bdf8");
+  gradient.addColorStop(0.5, "#e0faff");
+  gradient.addColorStop(1, "#0284c7");
+
+  ctx.fillStyle = gradient;
+  ctx.fill();
+
+  ctx.restore();
+}
+
+export function a3(dt) {
+  const range = 100;
+  const speed = 700;
+  const hitRadius = 22;
+
+  // Activate with period
+  if (keys["."] && hero.dashcool <= 0 && !hero.dashActive) {
+    let dx = 0;
+    let dy = 0;
+
+    if (keys["w"]) dy = -1;
+    else if (keys["s"]) dy = 1;
+    else if (keys["a"]) dx = -1;
+    else if (keys["d"]) dx = 1;
+    else dy = -1;
+
+    hero.dashDX = dx;
+    hero.dashDY = dy;
+    hero.dashDistance = 0;
+    hero.dashActive = true;
+    hero.dashcool = 100;
+  }
+
+  if (!hero.dashActive) return false;
+
+  // Small movement steps prevent passing through walls or enemies
+  const movement = Math.min(speed * dt, range - hero.dashDistance);
+  const steps = Math.ceil(movement / 5);
+  const stepX = hero.dashDX * movement / steps;
+  const stepY = hero.dashDY * movement / steps;
+
+  for (let i = 0; i < steps; i++) {
+    const nextX = hero.x + stepX;
+    const nextY = hero.y + stepY;
+
+    if (hitsWall(nextX, nextY, hero.size)) {
+      hero.dashActive = false;
+      return false;
+    }
+
+    hero.x = nextX;
+    hero.y = nextY;
+    hero.dashDistance += Math.sqrt(stepX ** 2 + stepY ** 2);
+
+    // Hit an enemy
+    if (
+      [3, 4, 5].includes(gameState.object) &&
+      Math.abs(hero.x - enemy.x) < hitRadius + enemy.size &&
+      Math.abs(hero.y - enemy.y) < hitRadius + enemy.size
+    ) {
+      enemy.cHealth -= hero.damage * 2;
+      hero.dashActive = false;
+
+      if (enemy.cHealth <= 0) {
+        gameState.object = 0;
+        hero.gold += 10;
+      }
+
+      return false;
+    }
+  }
+
+  if (hero.dashDistance >= range) {
+    hero.dashActive = false;
+  }
+
+  return hero.dashActive;
+}
 
 // Enemy touches hero
 export function enemyHitsHero(dx, dy) {

@@ -62,20 +62,34 @@ export function openChest() {
   ) {
     chest.open = true;
 
-    const reward = Math.floor(Math.random() * 9) + 1;
+    const reward = Math.floor(Math.random() * 11) + 1;
 
     if (reward < 9) {
       hero.gold += reward;
       chest.rewardType = "gold";
-    } else if (hero.gold > 25) {
-      hero.damage += 1;
-      hero.abilities += 1;
-      chest.rewardType = "sword";
+    } else if (reward === 9) {
+        if (hero.gold >= 75 && hero.abilities < 3) {
+          hero.damage += 1;
+          hero.abilities = 3;
+          chest.rewardType = "sword";
+        } else if (hero.gold >= 50 && hero.abilities < 2) {
+          hero.damage += 1;
+          chest.rewardType = "sword";
+          hero.abilities = 2;
+        } else if (hero.abilities < 1 && hero.gold >= 25) {
+          hero.damage += 1;
+          chest.rewardType = "sword";
+          hero.abilities = 1;
+        } else {
+          hero.gold += 10;
+          chest.rewardType = "gold";
+        }
     } else {
-      hero.gold += 10;
-      chest.rewardType = "gold";
-    }
+      hero.maxHealth += 1;
+      hero.health = hero.maxHealth;
+      chest.rewardType = "heart";
   }
+}
 }
 
 
