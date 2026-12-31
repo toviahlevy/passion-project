@@ -42,6 +42,9 @@ export const enemy = {
   sMaxHealth: 3,
   sDamage: 1,
   sSpeed: 2,
+  oMaxHealth: 7,
+  oDamage: 2,
+  oSpeed: 0.5,
   iframe: 0
 };
 
@@ -522,5 +525,132 @@ export function drawSkeleton(ctx, x, y, size) {
   ctx.fillRect(9, 37, 5, 1);
   ctx.fillRect(18, 37, 5, 1);
 
+  ctx.restore();
+}
+
+
+
+export function drawOrc(ctx, x, y, size) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(size / 32, size / 32);
+
+  // Colors
+  const outline = "#263326";
+  const skin = "#4d8b35";
+  const skinShade = "#35652b";
+  const armor = "#343a40";
+  const armorShade = "#20272b";
+  const leather = "#754321";
+  const gold = "#d6a52e";
+  const tusk = "#f5edcf";
+
+  // Left ear
+  ctx.fillStyle = skinShade;
+  ctx.beginPath();
+  ctx.moveTo(7, 12);
+  ctx.lineTo(0, 8);
+  ctx.lineTo(5, 19);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Right ear
+  ctx.fillStyle = skin;
+  ctx.beginPath();
+  ctx.moveTo(25, 12);
+  ctx.lineTo(32, 8);
+  ctx.lineTo(27, 19);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Body / armor
+  ctx.fillStyle = armorShade;
+  ctx.fillRect(8, 20, 16, 15);
+
+  ctx.fillStyle = armor;
+  ctx.beginPath();
+  ctx.moveTo(9, 21);
+  ctx.lineTo(23, 21);
+  ctx.lineTo(26, 35);
+  ctx.lineTo(6, 35);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = outline;
+  ctx.stroke();
+
+  // Shoulder armor
+  ctx.fillStyle = "#59636b";
+  ctx.fillRect(5, 21, 6, 5);
+  ctx.fillRect(21, 21, 6, 5);
+
+  // Armor details
+  ctx.fillStyle = gold;
+  ctx.fillRect(14, 25, 4, 3);
+  ctx.fillRect(10, 31, 12, 1);
+
+  // Belt
+  ctx.fillStyle = leather;
+  ctx.fillRect(8, 29, 16, 4);
+
+  // Belt buckle
+  ctx.fillStyle = gold;
+  ctx.fillRect(14, 29, 4, 4);
+
+  // Head
+  ctx.fillStyle = skin;
+  ctx.beginPath();
+  ctx.roundRect(6, 3, 20, 21, 5);
+  ctx.fill();
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Forehead shading
+  ctx.fillStyle = "#609c43";
+  ctx.fillRect(10, 5, 12, 3);
+
+  // Eyebrows
+  ctx.fillStyle = skinShade;
+  ctx.fillRect(9, 10, 6, 3);
+  ctx.fillRect(18, 10, 6, 3);
+
+  // Eyes
+  ctx.fillStyle = "#f4e8c9";
+  ctx.fillRect(10, 13, 5, 3);
+  ctx.fillRect(18, 13, 5, 3);
+
+  ctx.fillStyle = "#9b2929";
+  ctx.fillRect(12, 13, 2, 3);
+  ctx.fillRect(19, 13, 2, 3);
+
+  // Nose
+  ctx.fillStyle = skinShade;
+  ctx.fillRect(15, 15, 3, 4);
+
+  // Mouth
+  ctx.fillStyle = "#30251e";
+  ctx.fillRect(11, 19, 10, 3);
+
+  // Tusks
+  ctx.fillStyle = tusk;
+  ctx.beginPath();
+  ctx.moveTo(11, 20);
+  ctx.lineTo(14, 20);
+  ctx.lineTo(13, 25);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(18, 20);
+  ctx.lineTo(21, 20);
+  ctx.lineTo(19, 25);
+  ctx.closePath();
+  ctx.fill();
+
+  // Restore drawing settings
   ctx.restore();
 }

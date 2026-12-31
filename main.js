@@ -5,6 +5,7 @@ import {
   drawHero,
   drawZombie,
   drawSkeleton,
+  drawOrc,
   drawChest
 } from "./constructs.js";
 
@@ -177,7 +178,10 @@ function draw() {
   }
   if (gameState.object === 4) {
     drawSkeleton(ctx, enemy.x, enemy.y, 26);
-  } 
+  }
+  if (gameState.object === 5) {
+    drawOrc(ctx, enemy.x, enemy.y, 30);
+  }
 
   drawHUD(ctx);
   drawMenu(ctx, canvas);

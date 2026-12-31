@@ -86,24 +86,21 @@ export function enemyScale() {
   if (hero.gold >= 50) {
     enemy.zDamage = 3;
     enemy.zMaxHealth = 7;
-    enemy.zSpeed = 2.5;
+    enemy.zSpeed = 1.5;
     enemy.sDamage = 2;
     enemy.sMaxHealth = 5;
-    enemy.sSpeed = 3;
+    enemy.sSpeed = 2.25;
   } else if (hero.gold > 25) {
     enemy.zDamage = 2;
     enemy.zMaxHealth = 6;
-    enemy.zSpeed = 2;
+    enemy.zSpeed = 1.5;
     enemy.sDamage = 1;
-    enemy.sMaxHealth = 4;
-    enemy.sSpeed = 2.5;
+    enemy.sMaxHealth = 3;
+    enemy.sSpeed = 1.5;
   } else {
     enemy.zDamage = 1;
     enemy.zMaxHealth = 5;
     enemy.zSpeed = 1;
-    enemy.sDamage = 1;
-    enemy.sMaxHealth = 3;
-    enemy.sSpeed = 2;
   }
 
   enemy.speed = enemy.type === "skeleton"

@@ -66,7 +66,10 @@ export function pickNewRoom() {
   gameState.currentBiome = Math.floor(Math.random() * 2);
   gameState.currentRoom = ROOMS[gameState.currentBiome];
 
-  gameState.object = Math.floor(Math.random() * 3 + 2);
+  gameState.object = Math.floor(Math.random() * Math.floor(hero.gold / 25) + 1 + 2);
+  if (gameState.object > 5) {
+    gameState.object = 5;
+  }
 
   applyBiomeStyle();
 
@@ -75,12 +78,14 @@ export function pickNewRoom() {
   enemy.x = 320;
   enemy.y = 270;
 
-if (gameState.object === 4) {
-  enemy.type = "skeleton";
-  enemy.cHealth = enemy.sMaxHealth;
-} else if (gameState.object === 3) {
-  enemy.type = "zombie";
-  enemy.cHealth = enemy.zMaxHealth;
-}
-
+  if (gameState.object === 3) {
+    enemy.type = "zombie";
+    enemy.cHealth = enemy.zMaxHealth;
+  } else if (gameState.object === 4) {
+    enemy.type = "skeleton";
+    enemy.cHealth = enemy.sMaxHealth;
+  } else if (gameState.object === 5) {
+    enemy.type = "orc";
+    enemy.cHealth = enemy.oMaxHealth;
+  }
 }
