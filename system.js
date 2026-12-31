@@ -130,7 +130,7 @@ export function drawMenu(ctx, canvas) {
   ctx.fillStyle = "white";
   ctx.font = "21px sans-serif";
 
-  ctx.fillText("Level: " + hero.level, 320, 200);
+  ctx.fillText("Gold: " + hero.gold, 320, 200);
   ctx.fillText("Damage: " + hero.damage, 320, 245);
 
   ctx.fillText(

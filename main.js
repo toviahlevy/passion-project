@@ -28,8 +28,8 @@ import {
 
 import {
   heroSwing,
-  zombieHit,
-  zombieDamage,
+  enemyHit,
+  enemyHitsHero,
   a1
 } from "./combat.js";
 
