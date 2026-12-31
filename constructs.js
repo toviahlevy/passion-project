@@ -59,6 +59,7 @@ export const chest = {
 // Draw hero
 
 
+
 export function drawHero(ctx, x, y, size) {
   // Body / outfit
   ctx.fillStyle = "#15803d";
@@ -109,7 +110,6 @@ export function drawHero(ctx, x, y, size) {
   // Special attack takes priority
   if (hero.a1frameU > 0) {
     activeFrame = hero.a1frameU;
-    hSlash = false;
     startAngle = -0.2;
     special = true;
   } else if (hero.a1frameR > 0) {
@@ -119,7 +119,6 @@ export function drawHero(ctx, x, y, size) {
     special = true;
   } else if (hero.a1frameD > 0) {
     activeFrame = hero.a1frameD;
-    hSlash = false;
     startAngle = 2.94;
     special = true;
   } else if (hero.a1frameL > 0) {
@@ -132,12 +131,14 @@ export function drawHero(ctx, x, y, size) {
     startAngle = -0.2;
   } else if (hero.aframeR > 0) {
     activeFrame = hero.aframeR;
+    hSlash = true;
     startAngle = 1.37;
   } else if (hero.aframeD > 0) {
     activeFrame = hero.aframeD;
     startAngle = 2.94;
   } else if (hero.aframeL > 0) {
     activeFrame = hero.aframeL;
+    hSlash = true;
     startAngle = -1.77;
   }
 
@@ -156,43 +157,37 @@ export function drawHero(ctx, x, y, size) {
     ctx.save();
     ctx.translate(pivotX, pivotY);
 
-    // Gradient fades at both ends, with a bright center
-    
+    // Choose gradient direction based on slash direction
+    let trailGradient;
 
-const gradientAngle = startAngle - 1.35;
+    if (hSlash) {
+      // Horizontal gradient for left and right
+      trailGradient = ctx.createLinearGradient(
+        -reach * 0.85, 0,
+        reach * 0.85, 0
+      );
+    } else {
+      // Vertical gradient for up and down
+      trailGradient = ctx.createLinearGradient(
+        0, -reach * 0.85,
+        0, reach * 0.85
+      );
+    }
 
-const gradientX = Math.cos(gradientAngle) * reach * 0.85;
-const gradientY = Math.sin(gradientAngle) * reach * 0.85;
-
-if (hSlash) {
-  const trailGradient = ctx.createLinearGradient(
-  -reach * 0.85, 0,
-  reach * 0.85, 0
-);
-} else {
-  const trailGradient = ctx.createLinearGradient(
-  0, -reach * 0.85,
-  0, reach * 0.85
-);
-}
-
-
-if (special) {
-  trailGradient.addColorStop(0, "rgba(127, 29, 29, 0)");
-  trailGradient.addColorStop(0.2, "rgba(220, 38, 38, 0.8)");
-  trailGradient.addColorStop(0.5, "rgba(255, 80, 100, 1)");
-  trailGradient.addColorStop(0.8, "rgba(220, 38, 38, 0.8)");
-  trailGradient.addColorStop(1, "rgba(127, 29, 29, 0)");
-} else {
-  trailGradient.addColorStop(0, "rgba(255,255,255,0)");
-  trailGradient.addColorStop(0.2, "rgba(203,213,225,0.75)");
-  trailGradient.addColorStop(0.5, "rgba(255,255,255,1)");
-  trailGradient.addColorStop(0.8, "rgba(203,213,225,0.75)");
-  trailGradient.addColorStop(1, "rgba(255,255,255,0)");
-}
-
-
-
+    // Gradient colors
+    if (special) {
+      trailGradient.addColorStop(0, "rgba(127, 29, 29, 0)");
+      trailGradient.addColorStop(0.2, "rgba(220, 38, 38, 0.8)");
+      trailGradient.addColorStop(0.5, "rgba(255, 80, 100, 1)");
+      trailGradient.addColorStop(0.8, "rgba(220, 38, 38, 0.8)");
+      trailGradient.addColorStop(1, "rgba(127, 29, 29, 0)");
+    } else {
+      trailGradient.addColorStop(0, "rgba(255,255,255,0)");
+      trailGradient.addColorStop(0.2, "rgba(203,213,225,0.75)");
+      trailGradient.addColorStop(0.5, "rgba(255,255,255,1)");
+      trailGradient.addColorStop(0.8, "rgba(203,213,225,0.75)");
+      trailGradient.addColorStop(1, "rgba(255,255,255,0)");
+    }
 
     ctx.strokeStyle = trailGradient;
     ctx.lineWidth = (special ? 14 : 9) * (1 - progress * 0.35);
@@ -262,6 +257,7 @@ if (special) {
 
   ctx.lineWidth = 1;
 }
+
 
 
 
