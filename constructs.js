@@ -59,6 +59,7 @@ export const chest = {
 // Draw hero
 
 
+
 export function drawHero(ctx, x, y, size) {
   // Body / outfit
   ctx.fillStyle = "#15803d";
@@ -102,43 +103,46 @@ export function drawHero(ctx, x, y, size) {
 
   // Find active swing direction
   let activeFrame = 0;
-  let horizontalSlash = false;
   let startAngle = 0;
   let special = false;
+  let horizontalSlash = false;
 
-  // Special attack takes priority
+  // Special attacks
   if (hero.a1frameU > 0) {
     activeFrame = hero.a1frameU;
-    horizontalSlash = false;
     startAngle = -0.2;
     special = true;
   } else if (hero.a1frameR > 0) {
     activeFrame = hero.a1frameR;
-    horizontalSlash = true;
     startAngle = 1.37;
     special = true;
+    horizontalSlash = true;
   } else if (hero.a1frameD > 0) {
     activeFrame = hero.a1frameD;
-    horizontalSlash = false;
     startAngle = 2.94;
     special = true;
   } else if (hero.a1frameL > 0) {
     activeFrame = hero.a1frameL;
-    horizontalSlash = false;
     startAngle = -1.77;
     special = true;
-  } else if (hero.aframeU > 0) {
+    horizontalSlash = true;
+  }
+
+  // Normal attacks
+  else if (hero.aframeU > 0) {
     activeFrame = hero.aframeU;
     startAngle = -0.2;
   } else if (hero.aframeR > 0) {
     activeFrame = hero.aframeR;
     startAngle = 1.37;
+    horizontalSlash = true;
   } else if (hero.aframeD > 0) {
     activeFrame = hero.aframeD;
     startAngle = 2.94;
   } else if (hero.aframeL > 0) {
     activeFrame = hero.aframeL;
     startAngle = -1.77;
+    horizontalSlash = true;
   }
 
   const pivotX = x + size / 2;
@@ -152,53 +156,41 @@ export function drawHero(ctx, x, y, size) {
     const angle = startAngle - progress * 2.7;
     const reach = special ? 58 : 50;
 
-    // Draw stationary slash trail
+    // Draw crescent
     ctx.save();
-ctx.translate(pivotX, pivotY);
+    ctx.translate(pivotX, pivotY);
 
-// Scale crescent based on slash direction
-if (horizontalSlash) {
-  ctx.scale(1.3, 1);
-} else {
-  ctx.scale(1, 1.3);
-}
+    // Stretch crescent based on direction
+    if (horizontalSlash) {
+      ctx.scale(1.3, 1);
+    } else {
+      ctx.scale(1, 1.3);
+    }
 
-    // Gradient fades at both ends, with a bright center
-    
+    // Gradient
+    const trailGradient = ctx.createLinearGradient(
+      0, -reach * 0.85,
+      0, reach * 0.85
+    );
 
-const gradientAngle = startAngle - 1.35;
-
-const gradientX = Math.cos(gradientAngle) * reach * 0.85;
-const gradientY = Math.sin(gradientAngle) * reach * 0.85;
-
-
-const trailGradient = ctx.createLinearGradient(
-  -reach * 0.85, 0,
-  reach * 0.85, 0
-);
-
-if (special) {
-  trailGradient.addColorStop(0, "rgba(127, 29, 29, 0)");
-  trailGradient.addColorStop(0.2, "rgba(220, 38, 38, 0.8)");
-  trailGradient.addColorStop(0.5, "rgba(255, 80, 100, 1)");
-  trailGradient.addColorStop(0.8, "rgba(220, 38, 38, 0.8)");
-  trailGradient.addColorStop(1, "rgba(127, 29, 29, 0)");
-} else {
-  trailGradient.addColorStop(0, "rgba(255,255,255,0)");
-  trailGradient.addColorStop(0.2, "rgba(203,213,225,0.75)");
-  trailGradient.addColorStop(0.5, "rgba(255,255,255,1)");
-  trailGradient.addColorStop(0.8, "rgba(203,213,225,0.75)");
-  trailGradient.addColorStop(1, "rgba(255,255,255,0)");
-}
-
-
-
+    if (special) {
+      trailGradient.addColorStop(0, "rgba(127,29,29,0)");
+      trailGradient.addColorStop(0.2, "rgba(220,38,38,0.8)");
+      trailGradient.addColorStop(0.5, "rgba(255,80,100,1)");
+      trailGradient.addColorStop(0.8, "rgba(220,38,38,0.8)");
+      trailGradient.addColorStop(1, "rgba(127,29,29,0)");
+    } else {
+      trailGradient.addColorStop(0, "rgba(255,255,255,0)");
+      trailGradient.addColorStop(0.2, "rgba(203,213,225,0.75)");
+      trailGradient.addColorStop(0.5, "rgba(255,255,255,1)");
+      trailGradient.addColorStop(0.8, "rgba(203,213,225,0.75)");
+      trailGradient.addColorStop(1, "rgba(255,255,255,0)");
+    }
 
     ctx.strokeStyle = trailGradient;
-    ctx.lineWidth = (special ? 14 : 9) * (1 - progress * 0.35);
+    ctx.lineWidth = special ? 12 : 9;
     ctx.lineCap = "round";
 
-    // Extra glow for special attack
     if (special) {
       ctx.shadowColor = "#ef4444";
       ctx.shadowBlur = 16;
@@ -221,27 +213,22 @@ if (special) {
     ctx.translate(pivotX, pivotY);
     ctx.rotate(angle);
 
-    // Blade shadow
     ctx.fillStyle = special ? "#7f1d1d" : "#64748b";
     ctx.fillRect(2, -3, reach, 6);
 
-    // Main blade
     ctx.fillStyle = special ? "#ef4444" : "#e2e8f0";
     ctx.fillRect(2, -2, reach, 4);
 
-    // Blade highlight
     ctx.fillStyle = special ? "#fecaca" : "#ffffff";
     ctx.fillRect(5, -2, reach - 10, 1);
 
-    // Gold guard
     ctx.fillStyle = "#facc15";
     ctx.fillRect(5, -6, 4, 12);
 
-    // Handle
     ctx.fillStyle = "#92400e";
     ctx.fillRect(-5, -2, 10, 4);
 
-    // Sparkle near end of swing
+    // Sparkle
     if (rawProgress > 0.65) {
       ctx.fillStyle = special ? "#fca5a5" : "#fef08a";
       ctx.globalAlpha = 1 - (rawProgress - 0.65) / 0.35;
@@ -251,6 +238,7 @@ if (special) {
     }
 
     ctx.restore();
+
   } else {
     // Normal sword position
     ctx.fillStyle = "#e2e8f0";
@@ -262,6 +250,7 @@ if (special) {
 
   ctx.lineWidth = 1;
 }
+
 
 
 
