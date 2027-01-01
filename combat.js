@@ -101,29 +101,25 @@ export function enemyHit(mx, my) {
 }
 
 export function a1(dt) {
-  if (hero.abilities>=1) {
-    const is1Swinging =
-    hero.a1frameU > 0 ||
-    hero.a1frameR > 0 ||
-    hero.a1frameD > 0 ||
-    hero.a1frameL > 0;
+  const is1Swinging =
+  hero.a1frameU > 0 ||
+  hero.a1frameR > 0 ||
+  hero.a1frameD > 0 ||
+  hero.a1frameL > 0;
 
   // Activate special attack with Space + 1
-    if (hero.a1cool <= 0 && keys["l"] && !is1Swinging) {
-      if (keys["w"]) hero.a1frameU = SWING_DURATION;
-      else if (keys["d"]) hero.a1frameR = SWING_DURATION;
-      else if (keys["s"]) hero.a1frameD = SWING_DURATION;
-      else if (keys["a"]) hero.a1frameL = SWING_DURATION;
-      else hero.a1frameU = SWING_DURATION;
-
-      hero.a1cool = 100;
-    }
-
-    if (hero.a1frameU > 0) hero.a1frameU = Math.max(0, hero.a1frameU - dt);
-    if (hero.a1frameR > 0) hero.a1frameR = Math.max(0, hero.a1frameR - dt);
-    if (hero.a1frameD > 0) hero.a1frameD = Math.max(0, hero.a1frameD - dt);
-    if (hero.a1frameL > 0) hero.a1frameL = Math.max(0, hero.a1frameL - dt);
+  if (hero.a1cool <= 0 && keys["l"] && !is1Swinging) {
+    if (keys["w"]) hero.a1frameU = SWING_DURATION;
+    else if (keys["d"]) hero.a1frameR = SWING_DURATION;
+    else if (keys["s"]) hero.a1frameD = SWING_DURATION;
+    else if (keys["a"]) hero.a1frameL = SWING_DURATION;
+    else hero.a1frameU = SWING_DURATION;
+    hero.a1cool = 100;
   }
+  if (hero.a1frameU > 0) hero.a1frameU = Math.max(0, hero.a1frameU - dt);
+  if (hero.a1frameR > 0) hero.a1frameR = Math.max(0, hero.a1frameR - dt);
+  if (hero.a1frameD > 0) hero.a1frameD = Math.max(0, hero.a1frameD - dt);
+  if (hero.a1frameL > 0) hero.a1frameL = Math.max(0, hero.a1frameL - dt);
 }
 
 // Crescent projectile slash
@@ -201,8 +197,8 @@ export function drawA2(ctx) {
 
   // Crescent shape
   ctx.beginPath();
-  ctx.arc(0, 0, 15, -1.2, 1.2);
-  ctx.arc(7, 0, 12, 1.1, -1.1, true);
+  ctx.arc(0, 0, 23, -1.2, 1.2);
+  ctx.arc(11, 0, 18, 1.1, -1.1, true);
   ctx.closePath();
 
   const gradient = ctx.createLinearGradient(-12, 0, 15, 0);

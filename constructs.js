@@ -383,6 +383,12 @@ export function drawChest(ctx, x, y, size) {
       ctx.fillRect(-1, 4, 3, 7);
 
       ctx.restore();
+    } else if (chest.rewardType === "heart") {
+      // Heart sticking out of the chest
+      ctx.fillStyle = "#f43f5e";
+      ctx.beginPath();
+      ctx.arc(x + 16, y + 13, 5, 0, Math.PI * 2);
+      ctx.fill();
     }
 
     // Slightly raised lid — still front-facing
