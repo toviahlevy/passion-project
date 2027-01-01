@@ -66,10 +66,34 @@ export function pickNewRoom() {
   gameState.currentBiome = Math.floor(Math.random() * 2);
   gameState.currentRoom = ROOMS[gameState.currentBiome];
 
-  gameState.object = Math.floor(Math.random() * Math.floor(hero.gold / 25) + 1 + 2);
-  if (gameState.object > 5) {
+ const roll = Math.random();
+
+if (hero.gold < 25) {
+  // Before 25 gold: chest or zombie
+  gameState.object = roll < 0.35 ? 2 : 3;
+
+} else if (hero.gold < 50) {
+  // 25–49 gold: chest, zombie, or skeleton
+  if (roll < 0.30) {
+    gameState.object = 2;
+  } else if (roll < 0.65) {
+    gameState.object = 3;
+  } else {
+    gameState.object = 4;
+  }
+
+} else {
+  // 50+ gold: all four
+  if (roll < 0.25) {
+    gameState.object = 2;
+  } else if (roll < 0.50) {
+    gameState.object = 3;
+  } else if (roll < 0.75) {
+    gameState.object = 4;
+  } else {
     gameState.object = 5;
   }
+}
 
   applyBiomeStyle();
 
