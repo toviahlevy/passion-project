@@ -1,4 +1,4 @@
-import { enemy, chest } from "./constructs.js";
+import { hero, enemy, chest } from "./constructs.js";
 
 export const TILE = 40;
 

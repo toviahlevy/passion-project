@@ -147,9 +147,13 @@ function update(dt) {
   if (changedRoom) {
     pickNewRoom();
     enemyScale();
-    enemy.cHealth = enemy.type === "skeleton"
-  ? enemy.sMaxHealth
-  : enemy.zMaxHealth;
+    if (enemy.type === "skeleton") {
+      enemy.cHealth = enemy.sMaxHealth;
+    } else if (enemy.type === "orc") {
+      enemy.cHealth = enemy.oMaxHealth;
+    } else {
+      enemy.cHealth = enemy.zMaxHealth;
+    }
   } 
 }
 
