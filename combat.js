@@ -1,4 +1,4 @@
-import { keys } from "./system.js";
+import { keys, hitsWall } from "./system.js";
 import { gameState } from "./map.js";
 import { hero, enemy, SWING_DURATION } from "./constructs.js";
 
@@ -193,7 +193,7 @@ export function drawA2(ctx) {
 
   // Glow
   ctx.shadowColor = "#67e8f9";
-  ctx.shadowBlur = 15;
+  ctx.shadowBlur = 25;
 
   // Crescent shape
   ctx.beginPath();
@@ -218,7 +218,7 @@ export function a3(dt) {
   const hitRadius = 22;
 
   // Activate with period
-  if (keys["."] && hero.dashcool <= 0 && !hero.dashActive) {
+  if (keys["."] && hero.a3cool <= 0 && !hero.dashActive) {
     let dx = 0;
     let dy = 0;
 
@@ -232,7 +232,7 @@ export function a3(dt) {
     hero.dashDY = dy;
     hero.dashDistance = 0;
     hero.dashActive = true;
-    hero.dashcool = 100;
+    hero.a3cool = 100;
   }
 
   if (!hero.dashActive) return false;
