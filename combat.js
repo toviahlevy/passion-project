@@ -221,7 +221,6 @@ export function a3(dt) {
   if (keys["."] && hero.a3cool <= 0 && !hero.dashActive) {
     let dx = 0;
     let dy = 0;
-    hero.iframe = Math.max(hero.iframe, 0.18 * 60);
     if (keys["w"]) dy = -1;
     else if (keys["s"]) dy = 1;
     else if (keys["a"]) dx = -1;
@@ -233,6 +232,7 @@ export function a3(dt) {
     hero.dashDistance = 0;
     hero.dashActive = true;
     hero.a3cool = 100;
+    hero.iframe = Math.max(hero.iframe, 30);
   }
 
   if (!hero.dashActive) return false;
