@@ -10,7 +10,7 @@ export function heroSwing(dt) {
     hero.aframeD > 0 ||
     hero.aframeL > 0;
 
-  if (hero.acool <= 0 && keys[" "] && !isSwinging && !keys["l"]) {
+  if (hero.acool <= 0 && keys[" "] && !isSwinging && !keys["m"]) {
     if (keys["w"]) hero.aframeU = SWING_DURATION;
     else if (keys["d"]) hero.aframeR = SWING_DURATION;
     else if (keys["s"]) hero.aframeD = SWING_DURATION;
@@ -107,8 +107,8 @@ export function a1(dt) {
   hero.a1frameD > 0 ||
   hero.a1frameL > 0;
 
-  // Activate special attack with Space + 1
-  if (hero.a1cool <= 0 && keys["l"] && !is1Swinging) {
+  // Activate special attack with m
+  if (hero.a1cool <= 0 && keys["m"] && !is1Swinging) {
     if (keys["w"]) hero.a1frameU = SWING_DURATION;
     else if (keys["d"]) hero.a1frameR = SWING_DURATION;
     else if (keys["s"]) hero.a1frameD = SWING_DURATION;
@@ -197,8 +197,8 @@ export function drawA2(ctx) {
 
   // Crescent shape
   ctx.beginPath();
-  ctx.arc(0, 0, 23, -1.2, 1.2);
-  ctx.arc(11, 0, 18, 1.1, -1.1, true);
+  ctx.arc(0, 0, 42, -1.2, 1.2);
+  ctx.arc(20, 0, 32, 1.1, -1.1, true);
   ctx.closePath();
 
   const gradient = ctx.createLinearGradient(-12, 0, 15, 0);
