@@ -48,7 +48,7 @@ export function enemyHit(mx, my) {
     return [mx, my];
   }
 
-  if (alreadyHit || gameState.object !== 3 && gameState.object !== 4) {
+  if (alreadyHit || ![3, 4, 5].includes(gameState.object)) {
     return [mx, my];
   }
 
@@ -263,14 +263,14 @@ export function a3(dt) {
       Math.abs(hero.y - enemy.y) < hitRadius + enemy.size
     ) {
       enemy.cHealth -= hero.damage * 2;
-      hero.dashActive = false;
+
 
       if (enemy.cHealth <= 0) {
         gameState.object = 0;
         hero.gold += 10;
       }
 
-      return false;
+
     }
   }
 
