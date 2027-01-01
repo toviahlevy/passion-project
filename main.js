@@ -105,7 +105,19 @@ function update(dt) {
     } else if (hero.y < enemy.y) {
       my -= enemy.sSpeed * frameScale;
     }
-  }
+  } else if (gameState.object === 5) {
+      if (hero.x > enemy.x) {
+        mx += enemy.oSpeed * frameScale;
+      } else if (hero.x < enemy.x) {
+        mx -= enemy.oSpeed * frameScale;
+      }
+
+      if (hero.y > enemy.y) {
+        my += enemy.oSpeed * frameScale;
+      } else if (hero.y < enemy.y) {
+        my -= enemy.oSpeed * frameScale;
+      }
+    }
   [mx, my] = enemyHit(mx, my);
   [dx, dy] = enemyHitsHero(dx, dy);
 
@@ -210,11 +222,21 @@ function loop(timestamp) {
     ctx.fillStyle = "#ef4444";
     ctx.font = "bold 48px sans-serif";
     ctx.textAlign = "center";
+    
+
 
     ctx.fillText(
-      "GAME OVER: You got " + hero.gold + " gold",
+    "GAME OVER",
+    canvas.width / 2,
+    canvas.height / 2 - 25
+  );
+
+    ctx.font = "bold 24px sans-serif";
+
+    ctx.fillText(
+      "You got " + hero.gold + " gold",
       canvas.width / 2,
-      canvas.height / 2
+      canvas.height / 2 + 20
     );
 
     return;

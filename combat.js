@@ -221,7 +221,7 @@ export function a3(dt) {
   if (keys["."] && hero.a3cool <= 0 && !hero.dashActive) {
     let dx = 0;
     let dy = 0;
-
+    hero.iframe = Math.max(hero.iframe, 0.18 * 60);
     if (keys["w"]) dy = -1;
     else if (keys["s"]) dy = 1;
     else if (keys["a"]) dx = -1;
@@ -284,7 +284,7 @@ export function a3(dt) {
 // Enemy touches hero
 export function enemyHitsHero(dx, dy) {
   if (
-    (gameState.object === 3 || gameState.object === 4) &&
+    [3, 4, 5].includes(gameState.object) &&
     hero.iframe <= 0 &&
     Math.abs(enemy.x - hero.x) < 26 &&
     Math.abs(enemy.y - hero.y) < 26
@@ -296,6 +296,8 @@ export function enemyHitsHero(dx, dy) {
     } else if (enemy.type == "skeleton") {
       hero.health -= enemy.sDamage;
       
+    } else if (enemy.type == "orc") {
+      hero.health -= enemy.oDamage;
     }
     hero.iframe = 60;
 
